@@ -26,10 +26,10 @@ const WorkOrbit = () => {
 
       {/* Main Title */}
       <div className="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h2 className="text-6xl sm:text-8xl md:text-9xl font-black uppercase tracking-tighter text-zinc-950 leading-[0.88]">
+        <h2 className="text-6xl sm:text-8xl md:text-9xl font-serif uppercase tracking-tight text-zinc-950 leading-[0.88]">
           WORK, IN
           <br />
-          ORBIT.
+          <span className="italic font-normal">ORBIT.</span>
         </h2>
         <span className="text-xs font-mono uppercase tracking-widest text-zinc-600 self-start md:self-end pb-2">
           SURFACE VIEW ↗

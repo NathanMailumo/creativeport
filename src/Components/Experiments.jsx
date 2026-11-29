@@ -13,12 +13,12 @@ const Experiments = () => {
         </p>
       </div>
 
-      {/* Headline */}
+      {/* Headline in Instrument Serif */}
       <div className="mt-12 max-w-4xl">
-        <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[96px] font-black uppercase tracking-tight text-white leading-[0.92]">
+        <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-serif uppercase tracking-tight text-white leading-[0.92]">
           PLAY IS A
           <br />
-          SERIOUS METHOD.
+          <span className="italic font-normal">SERIOUS METHOD.</span>
         </h2>
       </div>
 

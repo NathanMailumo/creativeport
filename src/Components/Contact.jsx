@@ -15,14 +15,14 @@ const Contact = () => {
         </span>
       </div>
 
-      {/* Main Headline & Wireframe Generative Loops */}
+      {/* Main Headline in Instrument Serif */}
       <div className="my-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
-        <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[100px] font-black uppercase tracking-tight text-zinc-950 leading-[0.88] max-w-2xl">
+        <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.88] max-w-2xl">
           LET&apos;S MAKE
           <br />
           SOMETHING
           <br />
-          UNEXPECTED.
+          <span className="italic font-normal">UNEXPECTED.</span>
         </h2>
 
         {/* Generative Wireframe Loops Graphic mapped from contents.js */}

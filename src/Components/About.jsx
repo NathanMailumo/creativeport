@@ -11,14 +11,14 @@ const About = () => {
         </span>
       </div>
 
-      {/* Main Statement */}
+      {/* Main Statement in Instrument Serif */}
       <div className="my-16 max-w-6xl">
-        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[88px] font-black uppercase tracking-tight text-zinc-950 leading-[0.94]">
+        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[96px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.94]">
           I WORK ACROSS DISCIPLINES
           <br />
           TO MAKE
           <br />
-          <span className="text-[#0038ff]">VISUAL SYSTEMS THAT</span>
+          <span className="text-[#0038ff] italic font-normal">VISUAL SYSTEMS THAT</span>
           <br />
           <span className="text-[#0038ff]">FEEL ALIVE.</span>
         </h2>

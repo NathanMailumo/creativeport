@@ -1,60 +1,60 @@
-// Curated 3D curved gallery cards for the Home section (Image 1)
+// Curated 3D curved gallery cards for the Home section (Perspective-based composition without overlap)
 export const homeCards = [
   {
     id: 1,
     title: 'Carpe Vestem I',
     category: 'Editorial',
     image: '/posters/carpe-vestem/carpe1.jpg',
-    transform: 'perspective(1100px) rotateY(26deg) translateZ(-15px)',
-    sizeClass: 'w-36 sm:w-48 md:w-56 lg:w-64 h-56 sm:h-72 md:h-88 lg:h-[400px]',
+    transform: 'perspective(1100px) rotateY(28deg) translateZ(35px) translateY(0px)',
+    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[420px]',
   },
   {
     id: 2,
     title: 'Heatmap',
     category: 'Visual Design',
     image: '/posters/heatmap/Artboard 1.jpg',
-    transform: 'perspective(1100px) rotateY(17deg) translateZ(-8px)',
-    sizeClass: 'w-32 sm:w-40 md:w-48 lg:w-52 h-52 sm:h-64 md:h-80 lg:h-[370px]',
+    transform: 'perspective(1100px) rotateY(18deg) translateZ(10px) translateY(8px)',
+    sizeClass: 'w-24 sm:w-32 md:w-38 lg:w-42 h-42 sm:h-52 md:h-68 lg:h-[370px]',
   },
   {
     id: 3,
     title: 'After Hours',
     category: 'Typography',
     image: '/posters/hours/AFTER-HOURS.jpg',
-    transform: 'perspective(1100px) rotateY(8deg) translateZ(-3px)',
-    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[345px]',
+    transform: 'perspective(1100px) rotateY(9deg) translateZ(-15px) translateY(14px)',
+    sizeClass: 'w-20 sm:w-28 md:w-34 lg:w-36 h-36 sm:h-46 md:h-58 lg:h-[330px]',
   },
   {
     id: 4,
     title: 'Focus',
     category: 'Art Direction',
     image: '/posters/focus/FOCUS.jpg',
-    transform: 'perspective(1100px) rotateY(0deg) translateZ(0px)',
-    sizeClass: 'w-24 sm:w-32 md:w-40 lg:w-44 h-44 sm:h-56 md:h-72 lg:h-[330px]',
+    transform: 'perspective(1100px) rotateY(0deg) translateZ(-35px) translateY(18px)',
+    sizeClass: 'w-18 sm:w-24 md:w-28 lg:w-32 h-32 sm:h-40 md:h-52 lg:h-[295px]',
   },
   {
     id: 5,
     title: 'Three Colours Blue',
     category: 'Abstract',
     image: '/posters/threecolours/tc1.jpg',
-    transform: 'perspective(1100px) rotateY(-8deg) translateZ(-3px)',
-    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[345px]',
+    transform: 'perspective(1100px) rotateY(-9deg) translateZ(-15px) translateY(14px)',
+    sizeClass: 'w-20 sm:w-28 md:w-34 lg:w-36 h-36 sm:h-46 md:h-58 lg:h-[330px]',
   },
   {
     id: 6,
     title: 'Warning Signal',
     category: 'Brutalism',
     image: '/posters/warning/warning.jpg',
-    transform: 'perspective(1100px) rotateY(-17deg) translateZ(-8px)',
-    sizeClass: 'w-32 sm:w-40 md:w-48 lg:w-52 h-52 sm:h-64 md:h-80 lg:h-[370px]',
+    transform: 'perspective(1100px) rotateY(-18deg) translateZ(10px) translateY(8px)',
+    sizeClass: 'w-24 sm:w-32 md:w-38 lg:w-42 h-42 sm:h-52 md:h-68 lg:h-[370px]',
   },
   {
     id: 7,
     title: 'Carpe Vestem II',
     category: 'Editorial',
     image: '/posters/carpe-vestem/carpe2.jpg',
-    transform: 'perspective(1100px) rotateY(-26deg) translateZ(-15px)',
-    sizeClass: 'w-36 sm:w-48 md:w-56 lg:w-64 h-56 sm:h-72 md:h-88 lg:h-[400px]',
+    transform: 'perspective(1100px) rotateY(-28deg) translateZ(35px) translateY(0px)',
+    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[420px]',
   },
 ];
 
@@ -155,6 +155,5 @@ export const contactWireframeEllipses = [
 // Social links for footer
 export const socialLinks = [
   { label: 'INSTAGRAM', href: 'https://instagram.com' },
-  { label: 'ARE.NA', href: 'https://are.na' },
-  { label: 'LINKEDIN', href: 'https://linkedin.com' },
+  { label: 'PINTEREST', href: 'https://www.pinterest.com/ramal0nnn/' },
 ];
