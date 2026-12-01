@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WorkOrbit = () => {
+const WorkOrbit = ({ onSelectWork }) => {
   const sectionRef = useRef(null);
   const galleryRef = useRef(null);
 
@@ -102,7 +102,12 @@ const WorkOrbit = () => {
     <section
       id="work"
       ref={sectionRef}
-      className="work-orbit-section relative w-full min-h-screen py-8 md:py-10 px-6 sm:px-12 md:px-16 flex flex-col justify-between bg-[#eae8e3] overflow-x-clip"
+      className="work-orbit-section relative w-full px-6 sm:px-12 md:px-16 flex flex-col justify-between bg-[#eae8e3] overflow-x-clip"
+      style={{
+        minHeight: "max(100vh, 38rem)",
+        paddingTop: "clamp(1rem, 5vh, 2.5rem)",
+        paddingBottom: "clamp(1rem, 5vh, 2.5rem)",
+      }}
     >
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6">
@@ -137,26 +142,42 @@ const WorkOrbit = () => {
       </div>
 
       {/* Horizontal Poster Strip */}
-      <div className="w-full mt-6 mb-4 md:mt-10">
+      <div
+        className="w-full shrink-0"
+        style={{
+          marginTop: "clamp(1rem, 4vh, 2.5rem)",
+          marginBottom: "clamp(0.75rem, 2vh, 1.5rem)",
+        }}
+      >
         <div ref={galleryRef} className="flex items-center gap-6 w-max">
           {workProjects.map((work, i) => (
-            <div
+            <button
+              type="button"
               key={work.id ?? i}
-              className="rounded-md overflow-hidden bg-neutral-900 border border-black/15 select-none shrink-0"
+              onClick={() => onSelectWork(work)}
+              aria-label={`View details for ${work.title}`}
+              className="group relative z-0 rounded-md overflow-hidden bg-neutral-900 border border-black/15 select-none shrink-0 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-20 hover:-translate-y-3 hover:scale-[1.025] hover:shadow-[0_24px_60px_rgba(0,0,0,0.3)] focus-visible:z-20 focus-visible:-translate-y-3 focus-visible:scale-[1.025] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff] motion-reduce:transition-none"
               style={{
-                width: "clamp(150px, 24vh, 280px)",
-                height: "clamp(220px, 36vh, 360px)",
+                width: "clamp(220px, 32vh, 340px)",
+                height: "clamp(280px, 46vh, 500px)",
               }}
             >
               <img
                 src={work.image}
                 alt={work.title || `Poster ${i + 1}`}
-                className="w-full h-full object-cover object-center pointer-events-none"
+                className="pointer-events-none h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-focus-visible:scale-[1.06] motion-reduce:transition-none"
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
                 fetchPriority={i === 0 ? "high" : "auto"}
               />
-            </div>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+              />
+              <span className="pointer-events-none absolute inset-x-4 bottom-4 translate-y-3 text-left text-xs font-mono uppercase tracking-widest text-white opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:inset-x-5 sm:bottom-5 sm:text-sm motion-reduce:transition-none">
+                {work.title}
+              </span>
+            </button>
           ))}
         </div>
       </div>

@@ -76,63 +76,83 @@ export const homeCards = [
 export const workProjects = [
   {
     id: 1,
-    title: "brutalism",
+    title: "Brutalism",
     category: "Poster",
     image: "/posters/optimized/brutalism.webp",
+    description:
+      "A poster study using stark contrast, raw typography, and a deliberately direct composition.",
   },
   {
     id: 2,
-    title: "carpe1",
+    title: "Carpe Vestem I",
     category: "Poster",
     image: "/posters/optimized/carpe1.webp",
+    description:
+      "An editorial composition pairing portraiture with expressive color and oversized type.",
   },
   {
     id: 6,
-    title: "focus",
+    title: "Focus",
     category: "Poster",
     image: "/posters/optimized/FOCUS.webp",
+    description:
+      "A portrait-led study of visual attention, texture, and typographic contrast.",
   },
   {
     id: 7,
-    title: "glassy",
+    title: "Glassy Distortion",
     category: "Poster",
     image: "/posters/optimized/glassy.webp",
+    description:
+      "A visual identity experiment built around distortion, layered surfaces, and depth.",
   },
   {
     id: 8,
-    title: "heatmap1",
+    title: "Heatmap",
     category: "Poster",
     image: "/posters/optimized/Artboard 1.webp",
+    description:
+      "An abstract poster study that uses saturated color and repeated forms to create movement.",
   },
   {
     id: 16,
-    title: "love",
+    title: "Love",
     category: "Poster",
     image: "/posters/optimized/love.webp",
+    description:
+      "An image-led piece exploring emotion through expressive color and layered composition.",
   },
   {
     id: 24,
-    title: "dreamy",
+    title: "Dreamy",
     category: "Poster",
     image: "/posters/optimized/dreamy.webp",
+    description:
+      "A surreal visual study with atmospheric imagery and a dreamlike composition.",
   },
   {
     id: 26,
-    title: "sonydr11",
+    title: "Sony DR-11",
     category: "Poster",
     image: "/posters/optimized/sonydr11.webp",
+    description:
+      "A product-focused poster study pairing a clean subject with a bold graphic treatment.",
   },
   {
     id: 30,
-    title: "threecolours",
+    title: "Three Colours",
     category: "Poster",
     image: "/posters/optimized/threecolours.webp",
+    description:
+      "A color-led composition exploring rhythm, contrast, and repeated forms.",
   },
   {
     id: 31,
-    title: "warning",
+    title: "Warning Signal",
     category: "Poster",
     image: "/posters/optimized/warning.webp",
+    description:
+      "A high-contrast poster built to create urgency through bold imagery and direct typography.",
   },
 ];
 
