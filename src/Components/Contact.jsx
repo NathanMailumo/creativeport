@@ -1,16 +1,77 @@
-import React from 'react';
+import { useRef } from 'react';
 import { contactWireframeEllipses, socialLinks } from '../contents';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
+  const sectionRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 75%',
+          once: true,
+        },
+      });
+
+      introTl
+        .fromTo(
+          '.contact-intro-item',
+          { autoAlpha: 0, y: 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.35,
+            ease: 'power2.out',
+          }
+        )
+        .fromTo(
+          '.contact-title-line',
+          { autoAlpha: 0, y: 28 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power3.out',
+          },
+          '+=0.05'
+        )
+        .fromTo(
+          '.contact-footer-item, .contact-social-link',
+          { autoAlpha: 0, y: 10 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.3,
+            stagger: 0.08,
+            ease: 'power2.out',
+          },
+          '<0.12'
+        );
+
+      return () => introTl.kill();
+    },
+    { scope: sectionRef }
+  );
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer id="contact" className="w-full min-h-screen bg-[#dedcd7] text-zinc-950 py-20 px-6 sm:px-12 md:px-16 flex flex-col justify-between">
+    <footer ref={sectionRef} id="contact" className="w-full min-h-screen bg-[#dedcd7] text-zinc-950 py-20 px-6 sm:px-12 md:px-16 flex flex-col justify-between">
       {/* Top Header */}
       <div className="border-b border-zinc-400/60 pb-6">
-        <span className="text-xs font-mono tracking-widest text-zinc-600 uppercase">
+        <span className="contact-intro-item text-xs font-mono tracking-widest text-zinc-600 uppercase">
           04 / CONTACT
         </span>
       </div>
@@ -18,11 +79,11 @@ const Contact = () => {
       {/* Main Headline in Instrument Serif */}
       <div className="my-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
         <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.88] max-w-2xl">
-          LET&apos;S MAKE
-          <br />
-          SOMETHING
-          <br />
-          <span className="italic font-normal">UNEXPECTED.</span>
+          <span className="contact-title-line block">LET&apos;S MAKE</span>
+          <span className="contact-title-line block">SOMETHING</span>
+          <span className="contact-title-line block italic font-normal">
+            UNEXPECTED.
+          </span>
         </h2>
 
         {/* Generative Wireframe Loops Graphic mapped from contents.js */}
@@ -53,7 +114,7 @@ const Contact = () => {
 
       {/* Footer Bottom Bar */}
       <div className="w-full border-t border-zinc-300 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-zinc-600 uppercase">
-        <span>© 2025 / ALL RIGHTS RESERVED</span>
+        <span className="contact-footer-item">© 2025 / ALL RIGHTS RESERVED</span>
 
         {/* Social Links mapped from contents.js */}
         <div className="flex items-center gap-6">
@@ -63,7 +124,7 @@ const Contact = () => {
               href={social.href}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-black transition-colors"
+              className="contact-social-link hover:text-black transition-colors"
             >
               {social.label}
             </a>
@@ -72,7 +133,7 @@ const Contact = () => {
 
         <button
           onClick={scrollToTop}
-          className="hover:text-black transition-colors cursor-pointer"
+          className="contact-footer-item hover:text-black transition-colors cursor-pointer"
         >
           BACK TO TOP &uarr;
         </button>

@@ -1,109 +1,171 @@
-import React from 'react';
-import { workProjects } from '../contents';
+import { useRef } from "react";
+import { workProjects } from "../contents";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const WorkOrbit = () => {
-  const stepX = 76; // horizontal offset per card
-  const stepY = 52; // vertical offset per card
+  const sectionRef = useRef(null);
+  const galleryRef = useRef(null);
 
-  const totalWidth = 280 + (workProjects.length - 1) * stepX + 60;
-  const totalHeight = 400 + (workProjects.length - 1) * stepY + 60;
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const container = galleryRef.current;
+      if (!section || !container) return;
+
+      const getScrollAmount = () =>
+        Math.max(0, container.scrollWidth - section.clientWidth + 64);
+
+      const tween = gsap.to(container, {
+        x: () => -getScrollAmount(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${getScrollAmount()}`,
+          scrub: 0.6,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      const introTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 75%",
+          once: true,
+        },
+      });
+
+      introTl
+        .fromTo(
+          ".work-intro-item",
+          { autoAlpha: 0, y: 16 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.35,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+        )
+        .fromTo(
+          ".work-title",
+          { autoAlpha: 0, y: 32 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power3.out",
+          },
+          "+=0.04",
+        )
+        .fromTo(
+          ".work-surface-label",
+          { autoAlpha: 0, y: 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.3,
+            ease: "power2.out",
+          },
+          "<0.12",
+        )
+        .fromTo(
+          ".work-footer-item",
+          { autoAlpha: 0, y: 10 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.3,
+            stagger: 0.08,
+            ease: "power2.out",
+          },
+          "<0.08",
+        );
+
+      ScrollTrigger.refresh();
+
+      return () => {
+        introTl.kill();
+        tween.kill();
+      };
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
       id="work"
-      className="work-orbit-section w-full min-h-screen py-20 px-6 sm:px-12 md:px-16 flex flex-col justify-between overflow-hidden"
+      ref={sectionRef}
+      className="work-orbit-section relative w-full min-h-screen py-8 md:py-10 px-6 sm:px-12 md:px-16 flex flex-col justify-between bg-[#eae8e3] overflow-x-clip"
     >
       {/* Top Header Row */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6">
         <div className="flex items-center gap-6 text-xs font-mono tracking-widest text-zinc-700 uppercase">
-          <span>01 / INDEX</span>
-          <span className="text-zinc-500">SELECTED PRACTICE</span>
+          <span className="work-intro-item">01 / INDEX</span>
+          <span className="work-intro-item text-zinc-500">
+            SELECTED PRACTICE
+          </span>
         </div>
-        <p className="text-xs font-mono text-zinc-600 max-w-xs leading-relaxed text-left sm:text-right">
-          A collection of visual identities, digital artifacts and self-initiated investigations.
+        <p className="work-intro-item text-xs font-mono text-zinc-600 max-w-xs leading-relaxed text-left sm:text-right">
+          A collection of visual identities, digital artifacts and
+          self-initiated investigations.
         </p>
       </div>
 
       {/* Main Title */}
-      <div className="mt-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h2 className="text-6xl sm:text-8xl md:text-9xl font-serif uppercase tracking-tight text-zinc-950 leading-[0.88]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <h2
+          className="work-title font-serif uppercase tracking-tight text-zinc-950"
+          style={{
+            fontSize: "clamp(3rem, min(11vh, 9vw), 8rem)",
+            lineHeight: 0.88,
+          }}
+        >
           WORK, IN
           <br />
           <span className="italic font-normal">ORBIT.</span>
         </h2>
-        <span className="text-xs font-mono uppercase tracking-widest text-zinc-600 self-start md:self-end pb-2">
+        <span className="work-surface-label text-xs font-mono uppercase tracking-widest text-zinc-600 self-start md:self-end pb-2">
           SURFACE VIEW ↗
         </span>
       </div>
 
-      {/* Diagonal Cascading Isometric Stack (Image 2) */}
-      <div className="orbit-track-wrapper w-full py-16 flex items-center justify-center overflow-x-auto overflow-y-visible">
-        <div
-          className="orbit-track relative my-8"
-          style={{
-            width: `${totalWidth}px`,
-            height: `${totalHeight}px`,
-            minWidth: '820px',
-          }}
-        >
-          <div className="orbit-stack absolute bottom-6 left-6 w-full h-full">
-            {workProjects.map((project, index) => {
-              const translateX = index * stepX;
-              const translateY = -index * stepY;
-              const zIndex = workProjects.length - index;
-
-              return (
-                <div
-                  key={project.id}
-                  data-index={index}
-                  data-id={project.id}
-                  className="unfold-card orbit-card absolute rounded-[3px] overflow-hidden bg-neutral-900 border border-white/20 select-none group"
-                  style={{
-                    width: '270px',
-                    height: '380px',
-                    left: '0px',
-                    bottom: '0px',
-                    zIndex: zIndex,
-                    transform: `translate3d(${translateX}px, ${translateY}px, 0px) skewY(12.5deg)`,
-                    transformOrigin: 'bottom left',
-                    boxShadow: '-14px 18px 36px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.15)',
-                    willChange: 'transform',
-                  }}
-                >
-                  {/* Poster Image */}
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center pointer-events-none"
-                    loading="eager"
-                  />
-
-                  {/* Glassmorphic Sheen & Specular Lighting */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/15 pointer-events-none" />
-
-                  {/* Subtle rim border reflection */}
-                  <div className="absolute inset-0 border border-white/25 rounded-[3px] pointer-events-none" />
-
-                  {/* Clean info overlay on hover */}
-                  <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <span className="text-[10px] uppercase tracking-wider text-zinc-300 font-mono block">
-                      {project.category}
-                    </span>
-                    <h3 className="text-sm font-bold text-white tracking-tight">
-                      {project.title}
-                    </h3>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+      {/* Horizontal Poster Strip */}
+      <div className="w-full mt-6 mb-4 md:mt-10">
+        <div ref={galleryRef} className="flex items-center gap-6 w-max">
+          {workProjects.map((work, i) => (
+            <div
+              key={work.id ?? i}
+              className="rounded-md overflow-hidden bg-neutral-900 border border-black/15 select-none shrink-0"
+              style={{
+                width: "clamp(150px, 24vh, 280px)",
+                height: "clamp(220px, 36vh, 360px)",
+              }}
+            >
+              <img
+                src={work.image}
+                alt={work.title || `Poster ${i + 1}`}
+                className="w-full h-full object-cover object-center pointer-events-none"
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={i === 0 ? "high" : "auto"}
+              />
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Bottom info note */}
       <div className="flex items-center justify-between text-xs font-mono text-zinc-500 pt-6">
-        <span>[ 09 SELECTED ARTIFACTS ]</span>
-        <span>PREPARED FOR GSAP SCROLL ANIMATION</span>
+        <span className="work-footer-item">
+          [ {String(workProjects.length).padStart(2, "0")} SELECTED ARTIFACTS ]
+        </span>
       </div>
     </section>
   );

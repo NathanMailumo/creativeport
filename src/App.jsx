@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import UnfoldCover from "./Components/UnfoldCover";
+import { useEffect } from "react";
 import Navbar from "./Components/Navbar";
 import Home from "./Components/Home";
 import WorkOrbit from "./Components/WorkOrbit";
@@ -7,34 +6,38 @@ import Experiments from "./Components/Experiments";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import gsap from "gsap";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function App() {
-  const [isUnfolded, setIsUnfolded] = useState(false);
-
   useEffect(() => {
-    if (!isUnfolded) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isUnfolded]);
+    const lenis = new Lenis({
+      duration: 0.8,
+      smoothWheel: true,
+    });
 
-  const handleUnfold = () => {
-    setIsUnfolded(true);
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 600);
-  };
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
 
   return (
     <div className="relative min-h-screen bg-[#eae8e3] text-zinc-950 font-sans selection:bg-[#0038ff] selection:text-white">
-      <UnfoldCover isUnfolded={isUnfolded} onUnfold={handleUnfold} />
       <Navbar />
       <main className="w-full">
-        <Home isUnfolded={isUnfolded} />
+        <Home />
         <WorkOrbit />
         <Experiments />
         <About />

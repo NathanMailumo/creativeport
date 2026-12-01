@@ -2,59 +2,73 @@
 export const homeCards = [
   {
     id: 1,
-    title: 'Carpe Vestem I',
-    category: 'Editorial',
-    image: '/posters/carpe-vestem/carpe1.jpg',
-    transform: 'perspective(1100px) rotateY(28deg) translateZ(35px) translateY(0px)',
-    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[420px]',
+    title: "Carpe Vestem I",
+    category: "Editorial",
+    image: "/posters/optimized/carpe1.webp",
+    transform:
+      "perspective(1100px) rotateY(30deg) translateZ(16px) translateY(0px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
   },
   {
     id: 2,
-    title: 'Heatmap',
-    category: 'Visual Design',
-    image: '/posters/heatmap/Artboard 1.jpg',
-    transform: 'perspective(1100px) rotateY(18deg) translateZ(10px) translateY(8px)',
-    sizeClass: 'w-24 sm:w-32 md:w-38 lg:w-42 h-42 sm:h-52 md:h-68 lg:h-[370px]',
+    title: "Brutalism",
+    category: "Poster",
+    image: "/posters/optimized/brutalism.webp",
+    transform:
+      "perspective(1100px) rotateY(20deg) translateZ(10px) translateY(8px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
   },
   {
     id: 3,
-    title: 'After Hours',
-    category: 'Typography',
-    image: '/posters/hours/AFTER-HOURS.jpg',
-    transform: 'perspective(1100px) rotateY(9deg) translateZ(-15px) translateY(14px)',
-    sizeClass: 'w-20 sm:w-28 md:w-34 lg:w-36 h-36 sm:h-46 md:h-58 lg:h-[330px]',
+    title: "Heatmap",
+    category: "Visual Design",
+    image: "/posters/optimized/Artboard 1.webp",
+    transform:
+      "perspective(1100px) rotateY(10deg) translateZ(2px) translateY(14px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
   },
   {
     id: 4,
-    title: 'Focus',
-    category: 'Art Direction',
-    image: '/posters/focus/FOCUS.jpg',
-    transform: 'perspective(1100px) rotateY(0deg) translateZ(-35px) translateY(18px)',
-    sizeClass: 'w-18 sm:w-24 md:w-28 lg:w-32 h-32 sm:h-40 md:h-52 lg:h-[295px]',
+    title: "Glassy Distortion",
+    category: "Visual Identity",
+    image: "/posters/optimized/glassy.webp",
+    transform:
+      "perspective(1100px) rotateY(0deg) translateZ(-4px) translateY(18px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(9rem,17vw,22rem)]",
   },
   {
     id: 5,
-    title: 'Three Colours Blue',
-    category: 'Abstract',
-    image: '/posters/threecolours/tc1.jpg',
-    transform: 'perspective(1100px) rotateY(-9deg) translateZ(-15px) translateY(14px)',
-    sizeClass: 'w-20 sm:w-28 md:w-34 lg:w-36 h-36 sm:h-46 md:h-58 lg:h-[330px]',
+    title: "Focus",
+    category: "Art Direction",
+    image: "/posters/optimized/FOCUS.webp",
+    transform:
+      "perspective(1100px) rotateY(-10deg) translateZ(2px) translateY(14px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
   },
   {
     id: 6,
-    title: 'Warning Signal',
-    category: 'Brutalism',
-    image: '/posters/warning/warning.jpg',
-    transform: 'perspective(1100px) rotateY(-18deg) translateZ(10px) translateY(8px)',
-    sizeClass: 'w-24 sm:w-32 md:w-38 lg:w-42 h-42 sm:h-52 md:h-68 lg:h-[370px]',
+    title: "Three Colours",
+    category: "Abstract",
+    image: "/posters/optimized/threecolours.webp",
+    transform:
+      "perspective(1100px) rotateY(-20deg) translateZ(10px) translateY(8px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
   },
   {
     id: 7,
-    title: 'Carpe Vestem II',
-    category: 'Editorial',
-    image: '/posters/carpe-vestem/carpe2.jpg',
-    transform: 'perspective(1100px) rotateY(-28deg) translateZ(35px) translateY(0px)',
-    sizeClass: 'w-28 sm:w-36 md:w-44 lg:w-48 h-48 sm:h-60 md:h-76 lg:h-[420px]',
+    title: "Warning Signal",
+    category: "Brutalism",
+    image: "/posters/optimized/warning.webp",
+    transform:
+      "perspective(1100px) rotateY(-30deg) translateZ(16px) translateY(0px)",
+    sizeClass:
+      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
   },
 ];
 
@@ -62,82 +76,84 @@ export const homeCards = [
 export const workProjects = [
   {
     id: 1,
-    title: 'Glassy Distortion',
-    category: 'Visual Identity',
-    image: '/posters/glassy/glassy.jpg',
+    title: "brutalism",
+    category: "Poster",
+    image: "/posters/optimized/brutalism.webp",
   },
   {
     id: 2,
-    title: 'Obscure Botanical',
-    category: 'Poster Design',
-    image: '/posters/obscure/obscure.jpg',
-  },
-  {
-    id: 3,
-    title: 'Wilter Essence',
-    category: 'Packaging & Print',
-    image: '/posters/wilter/Artboard 1.jpg',
-  },
-  {
-    id: 4,
-    title: 'Cyano Discharge',
-    category: 'Experimental 3D',
-    image: '/posters/cyano/Artboard 1.jpg',
-  },
-  {
-    id: 5,
-    title: 'Three Colours Green',
-    category: 'Motion & Print',
-    image: '/posters/threecolours/tc2.jpg',
+    title: "carpe1",
+    category: "Poster",
+    image: "/posters/optimized/carpe1.webp",
   },
   {
     id: 6,
-    title: 'Three Colours Blue',
-    category: 'Editorial Layout',
-    image: '/posters/threecolours/tc1.jpg',
+    title: "focus",
+    category: "Poster",
+    image: "/posters/optimized/FOCUS.webp",
   },
   {
     id: 7,
-    title: 'Three Colours Red',
-    category: 'Brand Campaign',
-    image: '/posters/threecolours/tc3.jpg',
+    title: "glassy",
+    category: "Poster",
+    image: "/posters/optimized/glassy.webp",
   },
   {
     id: 8,
-    title: 'House of Ori',
-    category: 'Art Direction',
-    image: '/posters/houseofori/hoo.jpg',
+    title: "heatmap1",
+    category: "Poster",
+    image: "/posters/optimized/Artboard 1.webp",
   },
   {
-    id: 9,
-    title: 'Warning Protocol',
-    category: 'Brutalism',
-    image: '/posters/warning/warning.jpg',
+    id: 16,
+    title: "love",
+    category: "Poster",
+    image: "/posters/optimized/love.webp",
+  },
+  {
+    id: 24,
+    title: "dreamy",
+    category: "Poster",
+    image: "/posters/optimized/dreamy.webp",
+  },
+  {
+    id: 26,
+    title: "sonydr11",
+    category: "Poster",
+    image: "/posters/optimized/sonydr11.webp",
+  },
+  {
+    id: 30,
+    title: "threecolours",
+    category: "Poster",
+    image: "/posters/optimized/threecolours.webp",
+  },
+  {
+    id: 31,
+    title: "warning",
+    category: "Poster",
+    image: "/posters/optimized/warning.webp",
   },
 ];
 
 // Navigation links
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Work', href: '#work' },
-  { label: 'Experiments', href: '#experiments' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: "Home", href: "#home" },
+  { label: "Work", href: "#work" },
+  { label: "Experiments", href: "#experiments" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 // About section capabilities & status
 export const capabilities = [
-  'Creative direction',
-  'Visual identity',
-  'Digital art',
-  'Motion + image',
+  "Creative direction",
+  "Visual identity",
+  "Digital art",
+  "Motion + image",
 ];
 
-export const currently = [
-  'Independent',
-  'Available worldwide',
-  '2025',
-];
+export const currently = ["Independent", "Available worldwide", "2025"];
 
 // Contact section wireframe loops
 export const contactWireframeEllipses = [
@@ -154,6 +170,6 @@ export const contactWireframeEllipses = [
 
 // Social links for footer
 export const socialLinks = [
-  { label: 'INSTAGRAM', href: 'https://instagram.com' },
-  { label: 'PINTEREST', href: 'https://www.pinterest.com/ramal0nnn/' },
+  { label: "INSTAGRAM", href: "https://instagram.com" },
+  { label: "PINTEREST", href: "https://www.pinterest.com/ramal0nnn/" },
 ];

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { homeCards } from '../contents';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -7,14 +7,14 @@ import { SplitText } from 'gsap/all';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const Home = ({ isUnfolded }) => {
+const Home = () => {
   const containerRef = useRef(null);
 
   useGSAP(
     () => {
-      if (!isUnfolded) {
-        return;
-      }
+      // if (!isUnfolded) {
+      //   return;
+      // }
 
       gsap.set('#homeText h1', { opacity: 1, visibility: 'visible' });
 
@@ -28,10 +28,8 @@ const Home = ({ isUnfolded }) => {
         .fromTo(
           '#subhome1',
           { opacity: 0, y: -20 },
-          { opacity: 1, y: 0, duration: 0.6 }
+          { opacity: 1, y: 0, duration: 0.3 }
         )
-
-        // STEP 1: Home text words enter ONE BY ONE
         .fromTo(
           splitTitle.words,
           {
@@ -41,12 +39,11 @@ const Home = ({ isUnfolded }) => {
           {
             opacity: 1,
             y: 0,
-            duration: 0.75,
-            stagger: 0.12, 
+            duration: 0.4,
+            stagger: 0.08,
           },
-          '+=0.1'
+          '+=0.05'
         )
-
         .fromTo(
           '.home-desc',
           {
@@ -56,12 +53,11 @@ const Home = ({ isUnfolded }) => {
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
+            duration: 0.3,
             ease: 'power2.out',
           },
-          '+=0.15' 
+          '+=0.05'
         )
-
         .fromTo(
           '.gallery-card',
           {
@@ -73,11 +69,11 @@ const Home = ({ isUnfolded }) => {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.95,
-            stagger: 0.08, 
+            duration: 0.4,
+            stagger: 0.06,
             ease: 'power2.out',
           },
-          '+=0.2' 
+          '+=0.05'
         );
 
       const scrollTl = gsap.timeline({
@@ -85,7 +81,7 @@ const Home = ({ isUnfolded }) => {
           trigger: '#home',
           start: 'top top',
           end: 'bottom top',
-          scrub: 1.2,
+          scrub: 0.6,
         },
       });
 
@@ -118,7 +114,7 @@ const Home = ({ isUnfolded }) => {
         splitTitle.revert();
       };
     },
-    { scope: containerRef, dependencies: [isUnfolded] }
+    { scope: containerRef }
   );
 
   return (
@@ -129,7 +125,7 @@ const Home = ({ isUnfolded }) => {
     >
       <div className="home-badge mb-3" id="subhome1">
         <span className="text-xs md:text-sm font-sans font-medium tracking-wide text-zinc-600 uppercase">
-          Today&apos;s Pick
+          Today's Pick
         </span>
       </div>
 
@@ -141,16 +137,16 @@ const Home = ({ isUnfolded }) => {
         </h1>
 
         <p className="home-desc text-center text-xs sm:text-sm md:text-base font-sans font-normal text-zinc-600 max-w-xl mx-auto mt-4 sm:mt-5 leading-relaxed">
-          Explore a collection where art and design merge to shape what&apos;s next. This gallery isn&apos;t just about visuals.
+          Explore a collection where art and design merge to shape what's next. This gallery isn't just about visuals.
         </p>
       </div>
 
       <div
         id="homegallery"
-        className="home-gallery-wrapper w-full mt-10 md:mt-16 overflow-x-auto lg:overflow-visible py-8 flex items-center justify-center"
+        className="home-gallery-wrapper w-full mt-10 md:mt-16 overflow-x-auto xl:overflow-visible py-8 flex items-center justify-start xl:justify-center"
       >
         <div
-          className="home-gallery-arc flex items-center justify-center gap-3 sm:gap-4 md:gap-5 lg:gap-6 px-4"
+          className="home-gallery-arc mx-auto flex w-max items-center justify-center gap-3 sm:gap-4 md:gap-4 px-4"
           style={{ perspective: '1100px', transformStyle: 'preserve-3d' }}
         >
           {homeCards.map((card, idx) => (
@@ -168,9 +164,10 @@ const Home = ({ isUnfolded }) => {
                 src={card.image}
                 alt={card.title}
                 className="w-full h-full object-cover object-center select-none pointer-events-none"
-                loading="eager"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none" />
             </div>
           ))}
         </div>
