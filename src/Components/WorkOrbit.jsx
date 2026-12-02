@@ -105,8 +105,8 @@ const WorkOrbit = ({ onSelectWork }) => {
       className="work-orbit-section relative w-full px-6 sm:px-12 md:px-16 flex flex-col justify-between bg-[#eae8e3] overflow-x-clip"
       style={{
         minHeight: "max(100vh, 38rem)",
-        paddingTop: "clamp(1rem, 5vh, 2.5rem)",
-        paddingBottom: "clamp(1rem, 5vh, 2.5rem)",
+        paddingTop: "clamp(4.25rem, 7vh, 4.75rem)",
+        paddingBottom: "clamp(1rem, 4vh, 2.25rem)",
       }}
     >
       {/* Top Header Row */}

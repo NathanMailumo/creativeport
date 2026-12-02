@@ -3,6 +3,7 @@ import { capabilities, currently } from '../contents';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import AboutStickers from './AboutStickers';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,11 +15,19 @@ const About = () => {
       const section = sectionRef.current;
       if (!section) return;
 
+      gsap.set('.about-sticker', {
+        autoAlpha: 0,
+        x: () => window.innerWidth + 140,
+        rotation: 18,
+        scale: 0.88,
+      });
+
       const introTl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top 75%',
           once: true,
+          invalidateOnRefresh: true,
         },
       });
 
@@ -44,6 +53,25 @@ const About = () => {
             ease: 'power3.out',
           },
           '+=0.05'
+        )
+        .fromTo(
+          '.about-sticker',
+          {
+            autoAlpha: 0,
+            x: () => window.innerWidth + 140,
+            rotation: 18,
+            scale: 0.88,
+          },
+          {
+            autoAlpha: 1,
+            x: 0,
+            rotation: 0,
+            scale: 1,
+            duration: 0.65,
+            stagger: 0.16,
+            ease: 'back.out(1.25)',
+          },
+          '<0.2'
         )
         .fromTo(
           '.about-body-item',
@@ -76,7 +104,11 @@ const About = () => {
   );
 
   return (
-    <section ref={sectionRef} id="about" className="w-full min-h-screen bg-[#eae8e3] text-zinc-950 py-20 px-6 sm:px-12 md:px-16 flex flex-col justify-between border-b border-zinc-300/80">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative overflow-hidden w-full min-h-screen bg-[#eae8e3] text-zinc-950 py-20 px-6 sm:px-12 md:px-16 flex flex-col justify-between border-b border-zinc-300/80"
+    >
       {/* Top Header */}
       <div className="border-b border-zinc-300/80 pb-6">
         <span className="about-intro-item text-xs font-mono tracking-widest text-zinc-600 uppercase">
@@ -84,18 +116,24 @@ const About = () => {
         </span>
       </div>
 
-      {/* Main Statement in Instrument Serif */}
-      <div className="my-16 max-w-6xl">
-        <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-[96px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.94]">
-          <span className="about-title-line block">I WORK ACROSS DISCIPLINES</span>
-          <span className="about-title-line block">TO MAKE</span>
-          <span className="about-title-line block text-[#0038ff] italic font-normal">
-            VISUAL SYSTEMS THAT
-          </span>
-          <span className="about-title-line block text-[#0038ff]">
-            FEEL ALIVE.
-          </span>
-        </h2>
+      {/* Main Statement in Instrument Serif + Right Whitespace Sticker Cluster */}
+      <div className="my-10 lg:my-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-12">
+        <div className="lg:col-span-7">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[54px] xl:text-[66px] 2xl:text-[82px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.94]">
+            <span className="about-title-line block">I WORK ACROSS DISCIPLINES</span>
+            <span className="about-title-line block">TO MAKE</span>
+            <span className="about-title-line block text-[#0038ff] italic font-normal">
+              VISUAL SYSTEMS THAT
+            </span>
+            <span className="about-title-line block text-[#0038ff]">
+              FEEL ALIVE.
+            </span>
+          </h2>
+        </div>
+
+        <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <AboutStickers />
+        </div>
       </div>
 
       {/* Horizontal Divider */}

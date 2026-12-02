@@ -114,7 +114,7 @@ const Contact = () => {
 
       {/* Footer Bottom Bar */}
       <div className="w-full border-t border-zinc-300 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-zinc-600 uppercase">
-        <span className="contact-footer-item">© 2025 / ALL RIGHTS RESERVED</span>
+        <span className="contact-footer-item">© ARCHIVE / ALL RIGHTS RESERVED</span>
 
         {/* Social Links mapped from contents.js */}
         <div className="flex items-center gap-6">

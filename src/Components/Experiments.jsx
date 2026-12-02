@@ -116,7 +116,7 @@ const Experiments = () => {
         <div className="exp-card-left relative w-full max-w-sm sm:max-w-md bg-zinc-900 rounded-sm overflow-hidden border border-white/10 shadow-2xl">
           <div className="relative h-96 sm:h-[450px] overflow-hidden">
             <img
-              src="/posters/hours/AFTER-HOURS.jpg"
+              src="/posters/optimized/cyano1.webp"
               alt="Material study"
               className="w-full h-full object-cover object-center filter grayscale contrast-125"
             />
@@ -186,7 +186,7 @@ const Experiments = () => {
 
       {/* Footer Meta */}
       <div className="flex items-center justify-between text-xs font-mono text-zinc-500 pt-6 border-t border-zinc-800">
-        <span className="experiments-footer-item">ARCHIVE LAB / 2025</span>
+        <span className="experiments-footer-item">ARCHIVE LAB</span>
         <span className="experiments-footer-item">CONTINUOUS GENERATION</span>
       </div>
     </section>

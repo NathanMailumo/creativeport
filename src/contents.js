@@ -154,6 +154,78 @@ export const workProjects = [
     description:
       "A high-contrast poster built to create urgency through bold imagery and direct typography.",
   },
+  {
+    id: 32,
+    title: "Cyano Discharge",
+    category: "Poster",
+    image: "/posters/optimized/cyano1.webp",
+    description:
+      "An experimental 3D surface study blending cyanotype-inspired tones with tactile depth.",
+  },
+  {
+    id: 33,
+    title: "Kaizen",
+    category: "Poster",
+    image: "/posters/optimized/kaizen.webp",
+    description:
+      "A kinetic visual exploration centered on iteration, rhythm, and restrained contrast.",
+  },
+  {
+    id: 34,
+    title: "Obscure Botanical",
+    category: "Poster",
+    image: "/posters/optimized/obscure.webp",
+    description:
+      "An atmospheric poster combining organic textures, shadow, and quiet editorial typography.",
+  },
+  {
+    id: 35,
+    title: "PIB",
+    category: "Poster",
+    image: "/posters/optimized/pib.webp",
+    description:
+      "A graphic poster study balancing structured framing with expressive visual tension.",
+  },
+  {
+    id: 36,
+    title: "Three Colours Blue",
+    category: "Poster",
+    image: "/posters/optimized/tc1.webp",
+    description:
+      "A monochrome cobalt composition examining spatial balance and print-inspired texture.",
+  },
+  {
+    id: 37,
+    title: "Three Colours Green",
+    category: "Poster",
+    image: "/posters/optimized/tc2.webp",
+    description:
+      "A chromatic study exploring density, tone, and subtle movement across form.",
+  },
+  {
+    id: 38,
+    title: "Three Colours Red",
+    category: "Poster",
+    image: "/posters/optimized/tc3.webp",
+    description:
+      "A high-impact color investigation driven by saturation, scale, and graphic rhythm.",
+  },
+  {
+    id: 39,
+    title: "Warrior",
+    category: "Poster",
+    image: "/posters/optimized/warrior.webp",
+    description:
+      "A bold character-led artwork pairing gritty surface treatment with strong silhouette.",
+  },
+  {
+    id: 40,
+    title: "Wilter Essence",
+    category: "Poster",
+    image: "/posters/optimized/wilter.webp",
+    description:
+      "A print-forward identity study uniting delicate organic detail with structured layout.",
+  },
 ];
 
 // Navigation links
@@ -173,7 +245,7 @@ export const capabilities = [
   "Motion + image",
 ];
 
-export const currently = ["Independent", "Available worldwide", "2025"];
+export const currently = ["Independent", "Available worldwide"];
 
 // Contact section wireframe loops
 export const contactWireframeEllipses = [
