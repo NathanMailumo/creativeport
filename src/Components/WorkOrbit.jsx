@@ -187,6 +187,7 @@ const WorkOrbit = ({ onSelectWork }) => {
         <span className="work-footer-item">
           [ {String(workProjects.length).padStart(2, "0")} SELECTED ARTIFACTS ]
         </span>
+        <span>[CLICK ANY TO OPEN]</span>
       </div>
     </section>
   );

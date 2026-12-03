@@ -76,11 +76,11 @@ export const homeCards = [
 export const workProjects = [
   {
     id: 1,
-    title: "Brutalism",
+    title: "Dragon Brutalism",
     category: "Poster",
     image: "/posters/optimized/brutalism.webp",
     description:
-      "A poster study using stark contrast, raw typography, and a deliberately direct composition.",
+      "Dragon Brutalism is a first try on brutalism, exploration with textures and different threshold effects to create a beautiful poster",
   },
   {
     id: 2,
@@ -88,7 +88,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/carpe1.webp",
     description:
-      "An editorial composition pairing portraiture with expressive color and oversized type.",
+      "Carpe Vestem covers the brand Carpe vestem and their beautiful brand identity using flowers to adorn the poster",
   },
   {
     id: 6,
@@ -96,15 +96,15 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/FOCUS.webp",
     description:
-      "A portrait-led study of visual attention, texture, and typographic contrast.",
+      "Fous was built for an online challenge, with an image that gives us the image of giving attention to what is important we get results from",
   },
   {
     id: 7,
-    title: "Glassy Distortion",
+    title: "Monochromatic King",
     category: "Poster",
     image: "/posters/optimized/glassy.webp",
     description:
-      "A visual identity experiment built around distortion, layered surfaces, and depth.",
+      "Just a king with his crown, featuring a monochromatic theme with only black and white colours and a glass distortion effect",
   },
   {
     id: 8,
@@ -112,7 +112,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/Artboard 1.webp",
     description:
-      "An abstract poster study that uses saturated color and repeated forms to create movement.",
+      "Saturated colrs with an aim to invoke emotions of unity and cohesion within an entity(like the birds)",
   },
   {
     id: 16,
@@ -120,15 +120,15 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/love.webp",
     description:
-      "An image-led piece exploring emotion through expressive color and layered composition.",
+      "A piece of advice put into a poster, also a favourite, the message could not be more clear than it is",
   },
   {
     id: 24,
-    title: "Dreamy",
+    title: "One Dream",
     category: "Poster",
     image: "/posters/optimized/dreamy.webp",
     description:
-      "A surreal visual study with atmospheric imagery and a dreamlike composition.",
+      "A poster that explores the cost of dreaming, only thing visible to the individual",
   },
   {
     id: 26,
@@ -136,7 +136,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/sonydr11.webp",
     description:
-      "A product-focused poster study pairing a clean subject with a bold graphic treatment.",
+      "Beautiful Headphones need a good poster",
   },
   {
     id: 30,
@@ -144,7 +144,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/threecolours.webp",
     description:
-      "A color-led composition exploring rhythm, contrast, and repeated forms.",
+      "A design created by my love for the three colors trilogy",
   },
   {
     id: 31,
@@ -152,7 +152,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/warning.webp",
     description:
-      "A high-contrast poster built to create urgency through bold imagery and direct typography.",
+      "Inspired by a warning sign seen irl, this is my own adaptation of it",
   },
   {
     id: 32,
@@ -160,7 +160,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/cyano1.webp",
     description:
-      "An experimental 3D surface study blending cyanotype-inspired tones with tactile depth.",
+      "An experimental cyano design. Cyano types are really cool on photos ",
   },
   {
     id: 33,
@@ -168,23 +168,23 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/kaizen.webp",
     description:
-      "A kinetic visual exploration centered on iteration, rhythm, and restrained contrast.",
+      "Inspired by retro game covers, Kaizen is a samurai game cover",
   },
   {
     id: 34,
-    title: "Obscure Botanical",
+    title: "Obscure",
     category: "Poster",
     image: "/posters/optimized/obscure.webp",
     description:
-      "An atmospheric poster combining organic textures, shadow, and quiet editorial typography.",
+      "An experiment with glassy effects, masks and textures",
   },
   {
     id: 35,
-    title: "PIB",
+    title: "Power In Bloom(PIB)",
     category: "Poster",
     image: "/posters/optimized/pib.webp",
     description:
-      "A graphic poster study balancing structured framing with expressive visual tension.",
+      "Power in Bloom shows the sweet side to a boy who has been conditioned not to be soft or show weakness",
   },
   {
     id: 36,
@@ -192,15 +192,15 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/tc1.webp",
     description:
-      "A monochrome cobalt composition examining spatial balance and print-inspired texture.",
+      "The first in the Three colours trilogy with a beautiful blue theme",
   },
   {
     id: 37,
-    title: "Three Colours Green",
+    title: "Three Colours White",
     category: "Poster",
     image: "/posters/optimized/tc2.webp",
     description:
-      "A chromatic study exploring density, tone, and subtle movement across form.",
+      "The first in the Three colours trilogy with a beautiful white theme",
   },
   {
     id: 38,
@@ -208,7 +208,7 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/tc3.webp",
     description:
-      "A high-impact color investigation driven by saturation, scale, and graphic rhythm.",
+      "The first in the Three colours trilogy with a beautiful red theme",
   },
   {
     id: 39,
@@ -216,15 +216,15 @@ export const workProjects = [
     category: "Poster",
     image: "/posters/optimized/warrior.webp",
     description:
-      "A bold character-led artwork pairing gritty surface treatment with strong silhouette.",
+      "All strokes in the rounded red section was hand made",
   },
   {
     id: 40,
-    title: "Wilter Essence",
+    title: "Wilter",
     category: "Poster",
     image: "/posters/optimized/wilter.webp",
     description:
-      "A print-forward identity study uniting delicate organic detail with structured layout.",
+      "An experimental glass texture and threshold effect",
   },
 ];
 
