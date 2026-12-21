@@ -10,12 +10,29 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import gsap from "gsap";
+import { workProjects } from "./contents";
+import { fetchPinterestProjects } from "./services/pinterest";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [selectedWork, setSelectedWork] = useState(null);
+  const [projects, setProjects] = useState(workProjects);
   const lenisRef = useRef(null);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchPinterestProjects().then((loadedProjects) => {
+      if (active) {
+        setProjects(loadedProjects);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -54,7 +71,7 @@ function App() {
       <Navbar />
       <main className="w-full">
         <Home />
-        <WorkOrbit onSelectWork={setSelectedWork} />
+        <WorkOrbit projects={projects} onSelectWork={setSelectedWork} />
         <Experiments />
         <About />
         <Contact />

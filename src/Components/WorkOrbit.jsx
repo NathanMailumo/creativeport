@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const WorkOrbit = ({ onSelectWork }) => {
+const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const sectionRef = useRef(null);
   const galleryRef = useRef(null);
 
@@ -95,7 +95,7 @@ const WorkOrbit = ({ onSelectWork }) => {
         tween.kill();
       };
     },
-    { scope: sectionRef },
+    { scope: sectionRef, dependencies: [projects] },
   );
 
   return (
@@ -150,7 +150,7 @@ const WorkOrbit = ({ onSelectWork }) => {
         }}
       >
         <div ref={galleryRef} className="flex items-center gap-6 w-max">
-          {workProjects.map((work, i) => (
+          {projects.map((work, i) => (
             <button
               type="button"
               key={work.id ?? i}
@@ -185,7 +185,7 @@ const WorkOrbit = ({ onSelectWork }) => {
       {/* Bottom info note */}
       <div className="flex items-center justify-between text-xs font-mono text-zinc-500 pt-6">
         <span className="work-footer-item">
-          [ {String(workProjects.length).padStart(2, "0")} SELECTED ARTIFACTS ]
+          [ {String(projects.length).padStart(2, "0")} SELECTED ARTIFACTS ]
         </span>
         <span>[CLICK ANY TO OPEN]</span>
       </div>
