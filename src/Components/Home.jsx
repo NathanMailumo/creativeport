@@ -1,14 +1,34 @@
 import { useRef } from 'react';
-import { homeCards } from '../contents';
+import { homeCards, workProjects } from '../contents';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/all';
+import './Home.css';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const Home = () => {
+const mobileArcTransforms = [
+  'perspective(900px) rotateY(24deg) rotateZ(-7deg) translateY(10px)',
+  'perspective(900px) rotateY(-24deg) rotateZ(7deg) translateY(10px)',
+];
+
+const Home = ({ projects = workProjects, onSelectWork }) => {
   const containerRef = useRef(null);
+
+  const getProjectForCard = (card) =>
+    projects.find(
+      (project) =>
+        project.image === card.image ||
+        project.title?.toLowerCase() === card.title.toLowerCase() ||
+        project.title?.toLowerCase().includes(card.title.toLowerCase()),
+    ) || {
+      id: card.id,
+      title: card.title,
+      category: card.category,
+      image: card.image,
+      description: 'A featured design from the homepage gallery.',
+    };
 
   useGSAP(
     () => {
@@ -54,6 +74,23 @@ const Home = () => {
             opacity: 1,
             y: 0,
             duration: 0.3,
+            ease: 'power2.out',
+          },
+          '+=0.05'
+        )
+        .fromTo(
+          '.home-mobile-card',
+          {
+            opacity: 0,
+            y: 35,
+            scale: 0.96,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.35,
+            stagger: 0.08,
             ease: 'power2.out',
           },
           '+=0.05'
@@ -121,7 +158,7 @@ const Home = () => {
     <section
       ref={containerRef}
       id="home"
-      className="home-section w-full min-h-screen pt-28 pb-16 px-4 sm:px-8 md:px-12 flex flex-col items-center justify-between"
+      className="home-section w-full pt-28 pb-6 md:min-h-screen md:pb-16 px-4 sm:px-8 md:px-12 flex flex-col items-center justify-start md:justify-between"
     >
       <div className="home-badge mb-3" id="subhome1">
         <span className="text-xs md:text-sm font-sans font-medium tracking-wide text-zinc-600 uppercase">
@@ -141,12 +178,41 @@ const Home = () => {
         </p>
       </div>
 
+      <div className="home-mobile-showcase mt-6 w-full flex flex-col items-center pb-2 md:hidden">
+        <div
+          className="home-mobile-arc flex w-full max-w-[24rem] items-center justify-center gap-4 px-0"
+          style={{ perspective: '900px', transformStyle: 'preserve-3d' }}
+        >
+          {homeCards.slice(0, 2).map((card, idx) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => onSelectWork?.(getProjectForCard(card))}
+              aria-label={`View details for ${card.title}`}
+              className="home-mobile-card w-[34vw] max-w-[8.5rem] min-w-0 flex-shrink-0 bg-transparent p-0 text-left will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff]"
+              style={{ transform: mobileArcTransforms[idx] }}
+            >
+              <img
+                src={card.image}
+                alt={card.title}
+                className="block aspect-[4/5] w-full select-none rounded-[2px] object-contain shadow-[0_12px_20px_-12px_rgba(0,0,0,0.3)]"
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 text-center font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500">
+          Click a design to view
+        </p>
+      </div>
+
       <div
         id="homegallery"
-        className="home-gallery-wrapper w-full mt-10 md:mt-16 overflow-x-auto xl:overflow-visible py-8 flex items-center justify-start xl:justify-center"
+        className="home-gallery-wrapper hidden w-full mt-10 md:mt-16 overflow-hidden py-8 items-center justify-center md:flex"
       >
         <div
-          className="home-gallery-arc mx-auto flex w-max items-center justify-center gap-3 sm:gap-4 md:gap-4 px-4"
+          className="home-gallery-arc mx-auto flex w-full max-w-[1400px] items-center justify-center gap-2 sm:gap-3 md:gap-4 px-1"
           style={{ perspective: '1100px', transformStyle: 'preserve-3d' }}
         >
           {homeCards.map((card, idx) => (

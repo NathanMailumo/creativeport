@@ -1,193 +1,252 @@
 import { useRef } from "react";
-import { workProjects } from "../contents";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { workProjects } from "../contents";
+import "./WorkOrbit.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const FIRST_ARTWORK_DEPTH = 700;
+const ARTWORK_SPACING = 430;
+const NEAR_EXTENSION = 1200;
+
 const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const sectionRef = useRef(null);
-  const galleryRef = useRef(null);
+  const worldRef = useRef(null);
+  const projectCount = Math.max(projects.length, 1);
+  const lastArtworkDepth =
+    FIRST_ARTWORK_DEPTH + (projectCount - 1) * ARTWORK_SPACING;
+  const travelDistance = lastArtworkDepth + 420;
+  const corridorDepth = travelDistance + 1250;
+  const corridorLength = corridorDepth + NEAR_EXTENSION;
+  const corridorCenter = NEAR_EXTENSION / 2 - corridorDepth / 2;
+  const spotlightCount = Math.ceil(corridorDepth / 1100);
+
+  const renderArtwork = (project, index, side) => {
+    const depth = FIRST_ARTWORK_DEPTH + index * ARTWORK_SPACING;
+    const verticalOffset = ((index % 3) - 1) * 18;
+    const wallPosition =
+      side === "left"
+        ? depth + NEAR_EXTENSION
+        : corridorDepth - depth;
+
+    return (
+      <button
+        key={project.id ?? project.link ?? `${project.title}-${index}`}
+        type="button"
+        className={`museum-artwork museum-artwork--${side}`}
+        style={{
+          left: `${wallPosition}px`,
+          top: `calc(50% + ${-24 + verticalOffset}px)`,
+          zIndex: projectCount - index,
+        }}
+        onClick={() => onSelectWork?.(project)}
+        aria-label={`View details for ${project.title}`}
+      >
+        <span className="museum-frame">
+          <span className="museum-frame__mat">
+            <img
+              className="museum-frame__image"
+              src={project.image}
+              alt=""
+              loading={index < 4 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </span>
+          <img
+            className="museum-frame__ornament"
+            src="/ornate-gold-frame.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </span>
+        <span className="museum-plaque">
+          <span className="museum-plaque__title">{project.title}</span>
+          <span className="museum-plaque__category">
+            {project.category || "Selected work"}
+          </span>
+        </span>
+      </button>
+    );
+  };
 
   useGSAP(
     () => {
       const section = sectionRef.current;
-      const container = galleryRef.current;
-      if (!section || !container) return;
+      const world = worldRef.current;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
-      const getScrollAmount = () =>
-        Math.max(0, container.scrollWidth - section.clientWidth + 64);
+      if (!section || !world || reducedMotion) return;
 
-      const tween = gsap.to(container, {
-        x: () => -getScrollAmount(),
+      gsap.set(world, { z: 0 });
+      gsap.to(world, {
+        z: travelDistance,
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => `+=${getScrollAmount()}`,
-          scrub: 0.6,
+          end: `+=${travelDistance}`,
+          scrub: true,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
-
-      const introTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 75%",
-          once: true,
-        },
-      });
-
-      introTl
-        .fromTo(
-          ".work-intro-item",
-          { autoAlpha: 0, y: 16 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.35,
-            stagger: 0.08,
-            ease: "power2.out",
-          },
-        )
-        .fromTo(
-          ".work-title",
-          { autoAlpha: 0, y: 32 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.5,
-            ease: "power3.out",
-          },
-          "+=0.04",
-        )
-        .fromTo(
-          ".work-surface-label",
-          { autoAlpha: 0, y: 12 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.3,
-            ease: "power2.out",
-          },
-          "<0.12",
-        )
-        .fromTo(
-          ".work-footer-item",
-          { autoAlpha: 0, y: 10 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.3,
-            stagger: 0.08,
-            ease: "power2.out",
-          },
-          "<0.08",
-        );
-
-      ScrollTrigger.refresh();
-
-      return () => {
-        introTl.kill();
-        tween.kill();
-      };
     },
-    { scope: sectionRef, dependencies: [projects] },
+    {
+      scope: sectionRef,
+      dependencies: [travelDistance],
+      revertOnUpdate: true,
+    },
   );
 
   return (
-    <section
-      id="work"
-      ref={sectionRef}
-      className="work-orbit-section relative w-full px-6 sm:px-12 md:px-16 flex flex-col justify-between bg-[#eae8e3] overflow-x-clip"
-      style={{
-        minHeight: "max(100vh, 38rem)",
-        paddingTop: "clamp(4.25rem, 7vh, 4.75rem)",
-        paddingBottom: "clamp(1rem, 4vh, 2.25rem)",
-      }}
-    >
-      {/* Top Header Row */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6">
-        <div className="flex items-center gap-6 text-xs font-mono tracking-widest text-zinc-700 uppercase">
-          <span className="work-intro-item">01 / INDEX</span>
-          <span className="work-intro-item text-zinc-500">
-            SELECTED PRACTICE
-          </span>
-        </div>
-        <p className="work-intro-item text-xs font-mono text-zinc-600 max-w-xs leading-relaxed text-left sm:text-right">
-          A collection of visual identities, digital artifacts and
-          self-initiated investigations.
-        </p>
-      </div>
+    <section id="work" ref={sectionRef} className="museum-section">
+      <div className="museum-stage">
+        <div className="museum-atmosphere" aria-hidden="true" />
 
-      {/* Main Title */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <h2
-          className="work-title font-serif uppercase tracking-tight text-zinc-950"
-          style={{
-            fontSize: "clamp(3rem, min(11vh, 9vw), 8rem)",
-            lineHeight: 0.88,
-          }}
-        >
-          WORK, IN
-          <br />
-          <span className="italic font-normal">ORBIT.</span>
-        </h2>
-        <span className="work-surface-label text-xs font-mono uppercase tracking-widest text-zinc-600 self-start md:self-end pb-2">
-          SURFACE VIEW ↗
-        </span>
-      </div>
-
-      {/* Horizontal Poster Strip */}
-      <div
-        className="w-full shrink-0"
-        style={{
-          marginTop: "clamp(1rem, 4vh, 2.5rem)",
-          marginBottom: "clamp(0.75rem, 2vh, 1.5rem)",
-        }}
-      >
-        <div ref={galleryRef} className="flex items-center gap-6 w-max">
-          {projects.map((work, i) => (
-            <button
-              type="button"
-              key={work.id ?? i}
-              onClick={() => onSelectWork(work)}
-              aria-label={`View details for ${work.title}`}
-              className="group relative z-0 rounded-md overflow-hidden bg-neutral-900 border border-black/15 select-none shrink-0 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:z-20 hover:-translate-y-3 hover:scale-[1.025] hover:shadow-[0_24px_60px_rgba(0,0,0,0.3)] focus-visible:z-20 focus-visible:-translate-y-3 focus-visible:scale-[1.025] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff] motion-reduce:transition-none"
+        <div ref={worldRef} className="museum-world" aria-hidden="false">
+          <div
+            className="museum-hall"
+            style={{
+              transform: `translate3d(0, 0, ${corridorCenter}px)`,
+            }}
+          >
+            <div
+              className="museum-wall museum-wall--left"
               style={{
-                width: "clamp(220px, 32vh, 340px)",
-                height: "clamp(280px, 46vh, 500px)",
+                width: corridorLength,
+                left: -corridorLength / 2,
               }}
             >
-              <img
-                src={work.image}
-                alt={work.title || `Poster ${i + 1}`}
-                className="pointer-events-none h-full w-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06] group-focus-visible:scale-[1.06] motion-reduce:transition-none"
-                loading={i === 0 ? "eager" : "lazy"}
-                decoding="async"
-                fetchPriority={i === 0 ? "high" : "auto"}
-              />
-              <span
+              {projects.map(
+                (project, index) =>
+                  index % 2 === 0 && renderArtwork(project, index, "left"),
+              )}
+            </div>
+            <div
+              className="museum-wall museum-wall--right"
+              style={{
+                width: corridorLength,
+                left: -corridorLength / 2,
+              }}
+            >
+              {projects.map(
+                (project, index) =>
+                  index % 2 === 1 && renderArtwork(project, index, "right"),
+              )}
+            </div>
+            <div
+              className="museum-floor"
+              style={{
+                height: corridorLength,
+                top: -corridorLength / 2,
+              }}
+            />
+            <div
+              className="museum-ceiling"
+              style={{
+                height: corridorLength,
+                top: -corridorLength / 2,
+              }}
+            />
+          </div>
+
+          <div
+            className="museum-open-depth"
+            style={{
+              "--depth": `-${corridorDepth}px`,
+            }}
+            aria-hidden="true"
+          />
+
+          {Array.from({ length: spotlightCount }, (_, index) => {
+            const depth = 500 + index * 1100;
+            return (
+              <div
+                key={`light-${index}`}
+                className="museum-ceiling-light"
+                style={{
+                  transform: `translate3d(-50%, 0, -${depth}px)`,
+                }}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
-              />
-              <span className="pointer-events-none absolute inset-x-4 bottom-4 translate-y-3 text-left text-xs font-mono uppercase tracking-widest text-white opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:inset-x-5 sm:bottom-5 sm:text-sm motion-reduce:transition-none">
-                {work.title}
+              >
+                <span />
+              </div>
+            );
+          })}
+
+        </div>
+
+        <header className="museum-heading">
+          <p className="museum-kicker">01 / THE EXHIBITION</p>
+          <h2>
+            WORK, <span>IN ORBIT.</span>
+          </h2>
+          <p className="museum-heading__description">
+            A collection of visual identities, digital artifacts and
+            self-initiated investigations.
+          </p>
+        </header>
+
+        <div className="museum-instruction" aria-hidden="true">
+          <span>SCROLL TO WALK</span>
+          <span className="museum-instruction__line" />
+          <span>{String(projects.length).padStart(2, "0")} WORKS</span>
+        </div>
+        <div className="museum-open-instruction" aria-hidden="true">
+          {/* <span className="museum-open-instruction__spark" /> */}
+          <span>CLICK TO OPEN</span>
+        </div>
+      </div>
+
+      <div className="museum-reduced">
+        <header className="museum-reduced__heading">
+          <p className="museum-kicker">01 / THE EXHIBITION</p>
+          <h2>
+            WORK, <span>IN ORBIT.</span>
+          </h2>
+          <p className="museum-heading__description">
+            A collection of visual identities, digital artifacts and
+            self-initiated investigations.
+          </p>
+        </header>
+        <p className="museum-reduced__instruction">CLICK TO OPEN</p>
+        <div className="museum-reduced__grid">
+          {projects.map((project, index) => (
+            <button
+              key={project.id ?? project.link ?? `${project.title}-${index}`}
+              type="button"
+              className="museum-reduced__artwork"
+              onClick={() => onSelectWork?.(project)}
+              aria-label={`View details for ${project.title}`}
+            >
+              <span className="museum-reduced__frame">
+                <span className="museum-frame__mat">
+                  <img
+                    className="museum-frame__image"
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                  />
+                </span>
+                <img
+                  className="museum-frame__ornament"
+                  src="/ornate-gold-frame.svg"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="museum-plaque__title">{project.title}</span>
+              <span className="museum-plaque__category">
+                {project.category || "Selected work"}
               </span>
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Bottom info note */}
-      <div className="flex items-center justify-between text-xs font-mono text-zinc-500 pt-6">
-        <span className="work-footer-item">
-          [ {String(projects.length).padStart(2, "0")} SELECTED ARTIFACTS ]
-        </span>
-        <span>[CLICK ANY TO OPEN]</span>
       </div>
     </section>
   );

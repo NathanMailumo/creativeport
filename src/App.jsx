@@ -3,7 +3,7 @@ import Navbar from "./Components/Navbar";
 import Home from "./Components/Home";
 import WorkOrbit from "./Components/WorkOrbit";
 import Work from "./Components/Work";
-import Experiments from "./Components/Experiments";
+// import Experiments from "./Components/Experiments";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -36,7 +36,7 @@ function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 0.8,
+      duration: 0.6,
       smoothWheel: true,
     });
     lenisRef.current = lenis;
@@ -70,9 +70,9 @@ function App() {
     <div className="relative min-h-screen bg-[#eae8e3] text-zinc-950 font-sans selection:bg-[#0038ff] selection:text-white">
       <Navbar />
       <main className="w-full">
-        <Home />
+        <Home projects={projects} onSelectWork={setSelectedWork} />
         <WorkOrbit projects={projects} onSelectWork={setSelectedWork} />
-        <Experiments />
+        {/* <Experiments /> */}
         <About />
         <Contact />
       </main>

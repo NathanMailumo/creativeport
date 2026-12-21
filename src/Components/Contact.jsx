@@ -79,7 +79,7 @@ const Contact = () => {
       {/* Main Headline in Instrument Serif */}
       <div className="my-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
         <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.88] max-w-2xl">
-          <span className="contact-title-line block">LET&apos;S MAKE</span>
+          <span className="contact-title-line block">LET'S MAKE</span>
           <span className="contact-title-line block">SOMETHING</span>
           <span className="contact-title-line block italic font-normal">
             UNEXPECTED.

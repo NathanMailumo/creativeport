@@ -8,7 +8,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(30deg) translateZ(16px) translateY(0px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
   },
   {
     id: 2,
@@ -18,7 +18,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(20deg) translateZ(10px) translateY(8px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
   },
   {
     id: 3,
@@ -28,7 +28,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(10deg) translateZ(2px) translateY(14px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(0deg) translateZ(-4px) translateY(18px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(9rem,17vw,22rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(9rem,17vw,22rem)]",
   },
   {
     id: 5,
@@ -48,7 +48,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(-10deg) translateZ(2px) translateY(14px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(10rem,19vw,24rem)]",
   },
   {
     id: 6,
@@ -58,7 +58,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(-20deg) translateZ(10px) translateY(8px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(11rem,21vw,26rem)]",
   },
   {
     id: 7,
@@ -68,7 +68,7 @@ export const homeCards = [
     transform:
       "perspective(1100px) rotateY(-30deg) translateZ(16px) translateY(0px)",
     sizeClass:
-      "w-[clamp(7rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
+      "w-[clamp(5.25rem,11.7vw,13rem)] h-[clamp(12rem,24vw,29rem)]",
   },
 ];
 

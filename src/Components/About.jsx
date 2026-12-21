@@ -120,13 +120,13 @@ const About = () => {
       <div className="my-10 lg:my-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-12">
         <div className="lg:col-span-7">
           <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[54px] xl:text-[66px] 2xl:text-[82px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.94]">
-            <span className="about-title-line block">I WORK ACROSS DISCIPLINES</span>
-            <span className="about-title-line block">TO MAKE</span>
+            <span className="about-title-line block">MAKING REALLY COOL</span>
+            <span className="about-title-line block">ART</span>
             <span className="about-title-line block text-[#0038ff] italic font-normal">
-              VISUAL SYSTEMS THAT
+              THAT MAKES YOU
             </span>
             <span className="about-title-line block text-[#0038ff]">
-              FEEL ALIVE.
+              FEEL SOMETHING.
             </span>
           </h2>
         </div>
