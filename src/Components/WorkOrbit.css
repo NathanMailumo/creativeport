@@ -266,7 +266,20 @@
     0 2px 5px rgba(25, 16, 4, 0.35);
 }
 
+.museum-frame--portrait .museum-frame__mat {
+  inset: 11.5% 14.5%;
+}
+
+.museum-frame--square .museum-frame__mat {
+  inset: 11.5% 12.5%;
+}
+
+.museum-frame--landscape .museum-frame__mat {
+  inset: 11% 12.5%;
+}
+
 .museum-frame--compact .museum-frame__mat {
+  inset: 9%;
   padding: 1px;
 }
 
@@ -418,15 +431,6 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 
-.museum-open-instruction__spark {
-  width: 7px;
-  height: 7px;
-  border: 1px solid #f2d98e;
-  border-radius: 50%;
-  background: #b98221;
-  box-shadow: 0 0 0 2px rgba(246, 244, 237, 0.24);
-}
-
 .museum-reduced {
   display: none;
 }
@@ -521,10 +525,6 @@
     font-size: 7px;
   }
 
-  .museum-open-instruction__spark {
-    width: 6px;
-    height: 6px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,6 +13,9 @@ const Work = ({ project, onClose }) => {
       : undefined,
   );
   const profile = getArtworkProfile(dimensions);
+  const projectNumber = /^\d+$/.test(String(project.id))
+    ? String(project.id).padStart(2, "0")
+    : null;
   const frameClasses = [
     `work-detail-frame--${profile.orientation}`,
     profile.compact && "work-detail-frame--compact",
@@ -132,6 +135,7 @@ const Work = ({ project, onClose }) => {
                 image={project.image}
                 fallbackImage={project.imageFallback}
                 alt={project.title}
+                orientation={profile.orientation}
                 onLoad={(imageDimensions) => {
                   setDimensions((current) => {
                     if (
@@ -153,7 +157,7 @@ const Work = ({ project, onClose }) => {
 
           <div className="work-modal-content flex flex-col justify-center px-6 py-8 sm:px-10 sm:py-12 md:px-12 lg:px-16">
             <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 sm:text-xs">
-              Project {String(project.id).padStart(2, "0")}
+              {projectNumber ? `Project ${projectNumber}` : "Project"}
               <span className="px-3 text-zinc-400">/</span>
               {project.category}
             </p>
@@ -194,9 +198,10 @@ const Work = ({ project, onClose }) => {
                       href={project.link}
                       target="_blank"
                       rel="noreferrer"
-                      className="block break-all text-xs text-zinc-800 underline decoration-zinc-400 underline-offset-2 hover:text-[#0038ff]"
+                      aria-label={`View ${project.title} on Pinterest`}
+                      className="block text-xs text-zinc-800 underline decoration-zinc-400 underline-offset-2 hover:text-[#0038ff]"
                     >
-                      {project.link}
+                      View on Pinterest
                     </a>
                   </dd>
                 </div>

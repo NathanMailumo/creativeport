@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { getOptimizedImageUrl } from "./workArtwork";
 
+const frameSources = {
+  portrait: "/ornate-gold-frame.svg",
+  square: "/ornate-gold-frame-square.svg",
+  landscape: "/ornate-gold-frame-landscape.svg",
+};
+
 const ArtworkFrame = ({
   image,
   fallbackImage,
   alt = "",
+  orientation = "portrait",
   onLoad,
   loading = "lazy",
   width = 640,
@@ -40,7 +47,7 @@ const ArtworkFrame = ({
       </span>
       <img
         className="museum-frame__ornament"
-        src="/ornate-gold-frame.svg"
+        src={frameSources[orientation]}
         alt=""
         aria-hidden="true"
       />

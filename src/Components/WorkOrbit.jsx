@@ -26,8 +26,10 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const corridorCenter = NEAR_EXTENSION / 2 - corridorDepth / 2;
   const spotlightCount = Math.ceil(corridorDepth / 1100);
 
-  const getProjectKey = (project, index) =>
-    `${project.id ?? project.link ?? `${project.title}-${index}`}:${project.image}`;
+  const getProjectKey = (project, index) => {
+    const projectId = project.id ?? project.link ?? `${project.title}-${index}`;
+    return `${projectId}:${project.image}`;
+  };
 
   const recordDimensions = (key, dimensions) => {
     setDimensionsByProject((current) => {
@@ -89,6 +91,7 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
         <ArtworkFrame
           image={project.image}
           fallbackImage={project.imageFallback}
+          orientation={profile.orientation}
           onLoad={(imageDimensions) =>
             recordDimensions(projectKey, imageDimensions)
           }
@@ -116,6 +119,9 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
         ? { width: project.imageWidth, height: project.imageHeight }
         : undefined);
     const profile = getArtworkProfile(dimensions);
+    const frameClass = `museum-frame--${profile.orientation}${
+      profile.compact ? " museum-frame--compact" : ""
+    }`;
 
     return (
       <button
@@ -134,12 +140,14 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
           <ArtworkFrame
             image={project.image}
             fallbackImage={project.imageFallback}
+            orientation={profile.orientation}
             onLoad={(imageDimensions) =>
               recordDimensions(projectKey, imageDimensions)
             }
             loading="lazy"
             width={640}
             quality={80}
+            className={frameClass}
           />
         </span>
         <span className="museum-plaque__title">{project.title}</span>
@@ -299,7 +307,6 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
           <span>{String(projects.length).padStart(2, "0")} WORKS</span>
         </div>
         <div className="museum-open-instruction" aria-hidden="true">
-          {/* <span className="museum-open-instruction__spark" /> */}
           <span>CLICK TO OPEN</span>
         </div>
       </div>

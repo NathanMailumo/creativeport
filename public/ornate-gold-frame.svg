@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 410" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 410" preserveAspectRatio="none" fill="none">
   <defs>
     <linearGradient id="gold" x1="22" y1="18" x2="298" y2="395" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff5c8"/>
