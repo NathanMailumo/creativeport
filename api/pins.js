@@ -38,8 +38,8 @@ function parsePinterestRss(xml) {
       const rawImage = imgMatch ? imgMatch[1] : "";
       if (!rawImage) return null;
 
-      // Upgrade small Pinterest thumbnails (236x / 474x) to sharper 736x
-      const image = rawImage.replace(/\/\d+x\//, "/736x/");
+      // Prefer the original Pinterest asset; the image endpoint scales it per use.
+      const image = rawImage.replace(/\/(?:\d+x|originals)\//, "/originals/");
 
       // Strip HTML tags so the description is plain readable text
       const cleanDescription = rawDescHtml
@@ -52,6 +52,7 @@ function parsePinterestRss(xml) {
         title: rawTitle || `Design ${index + 1}`,
         category: "Poster",
         image,
+        imageFallback: rawImage,
         description:
           cleanDescription || "Selected work fetched directly from Pinterest.",
         link,

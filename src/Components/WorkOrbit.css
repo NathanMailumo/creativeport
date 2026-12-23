@@ -185,7 +185,7 @@
   left: 0;
   display: block;
   width: clamp(190px, 21vw, 258px);
-  height: clamp(286px, 32vw, 374px);
+  height: auto;
   padding: 0;
   border: 0;
   color: inherit;
@@ -198,41 +198,76 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+.museum-artwork--square {
+  width: clamp(250px, 24vw, 290px);
+}
+
+.museum-artwork--landscape {
+  width: clamp(310px, 30vw, 360px);
+}
+
+.museum-artwork--compact.museum-artwork--portrait {
+  width: clamp(214px, 23vw, 278px);
+}
+
+.museum-artwork--compact.museum-artwork--square {
+  width: clamp(278px, 27vw, 324px);
+}
+
+.museum-artwork--compact.museum-artwork--landscape {
+  width: clamp(344px, 33vw, 400px);
+}
+
 .museum-artwork:focus-visible {
   outline: 2px solid #0038ff;
   outline-offset: 10px;
 }
 
 .museum-frame {
-  position: absolute;
-  inset: 0 0 42px;
+  position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
   background: transparent;
   transform: translateZ(8px);
   transition: transform 180ms ease, filter 180ms ease;
 }
 
+.museum-artwork > .museum-frame {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--artwork-ratio, 320 / 410);
+}
+
 .museum-frame__image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background: #171717;
+  object-fit: cover;
+  object-position: center;
+  background: #e8ddbd;
 }
 
 .museum-frame__mat {
   position: absolute;
   z-index: 1;
-  inset: 11.5% 14.5%;
+  inset: 11%;
   display: block;
-  padding: 4px;
-  border: 2px solid #8b5b13;
+  overflow: hidden;
+  padding: 2px;
+  border: 1px solid #8b5b13;
   background: linear-gradient(135deg, #fff2bc, #a66e16 28%, #f7dda0 48%, #77470d 72%, #edca70);
   box-shadow:
     inset 0 0 0 1px rgba(255, 245, 202, 0.8),
     inset 0 2px 7px rgba(0, 0, 0, 0.35),
     0 2px 5px rgba(25, 16, 4, 0.35);
+}
+
+.museum-frame--compact .museum-frame__mat {
+  padding: 1px;
 }
 
 .museum-frame__ornament {
@@ -252,15 +287,34 @@
   filter: brightness(1.08);
 }
 
+.work-detail-frame {
+  width: auto;
+  height: 65vh;
+  max-width: min(100%, 560px);
+  aspect-ratio: 320 / 410;
+}
+
+.work-detail-frame--square {
+  aspect-ratio: 1;
+}
+
+.work-detail-frame--landscape {
+  aspect-ratio: 1.42;
+}
+
+.work-detail-frame--compact {
+  max-width: 600px;
+  height: 68vh;
+}
+
 .museum-plaque {
-  position: absolute;
-  right: -10px;
-  bottom: 0;
-  left: -10px;
+  position: relative;
   display: flex;
+  min-height: 36px;
   flex-direction: column;
   gap: 4px;
   align-items: center;
+  margin: 6px -10px 0;
   color: rgba(31, 29, 25, 0.88);
   transform: translateZ(2px);
 }
@@ -394,12 +448,34 @@
 
   .museum-artwork {
     width: 166px;
-    height: 246px;
   }
 
-  .museum-frame {
-    inset: 0 0 36px;
-    padding: 0;
+  .museum-artwork--square {
+    width: 190px;
+  }
+
+  .museum-artwork--landscape {
+    width: 246px;
+  }
+
+  .museum-artwork--compact.museum-artwork--portrait {
+    width: 178px;
+  }
+
+  .museum-artwork--compact.museum-artwork--square {
+    width: 210px;
+  }
+
+  .museum-artwork--compact.museum-artwork--landscape {
+    width: 270px;
+  }
+
+  .work-detail-frame {
+    height: 55vh;
+  }
+
+  .work-detail-frame--compact {
+    height: 58vh;
   }
 
   .museum-plaque__title {
@@ -515,10 +591,11 @@
   .museum-reduced__frame {
     position: relative;
     display: block;
-    height: 340px;
+    width: 100%;
+    max-width: 340px;
   }
 
-  .museum-reduced__frame .museum-frame__mat {
-    inset: 11.5% 14.5%;
+  .museum-reduced__artwork--compact .museum-reduced__frame {
+    max-width: 360px;
   }
 }

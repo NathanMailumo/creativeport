@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { getOptimizedImageUrl } from "./workArtwork";
+
+const ArtworkFrame = ({
+  image,
+  fallbackImage,
+  alt = "",
+  onLoad,
+  loading = "lazy",
+  width = 640,
+  quality = 82,
+  className = "",
+  style,
+}) => {
+  const optimizedImage = getOptimizedImageUrl(image, width, quality);
+  const [fallbackFor, setFallbackFor] = useState(null);
+  const useFallback = fallbackFor === optimizedImage;
+
+  return (
+    <span className={`museum-frame ${className}`.trim()} style={style}>
+      <span className="museum-frame__mat">
+        <img
+          className="museum-frame__image"
+          src={useFallback ? fallbackImage : optimizedImage}
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          onLoad={(event) =>
+            onLoad?.({
+              width: event.currentTarget.naturalWidth,
+              height: event.currentTarget.naturalHeight,
+            })
+          }
+          onError={() => {
+            if (fallbackImage && fallbackImage !== image && !useFallback) {
+              setFallbackFor(optimizedImage);
+            }
+          }}
+        />
+      </span>
+      <img
+        className="museum-frame__ornament"
+        src="/ornate-gold-frame.svg"
+        alt=""
+        aria-hidden="true"
+      />
+    </span>
+  );
+};
+
+export default ArtworkFrame;

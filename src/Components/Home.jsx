@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const mobileArcTransforms = [
   'perspective(900px) rotateY(24deg) rotateZ(-7deg) translateY(10px)',
+  'perspective(900px) rotateY(0deg) rotateZ(0deg) translateY(-8px)',
   'perspective(900px) rotateY(-24deg) rotateZ(7deg) translateY(10px)',
 ];
 
@@ -180,16 +181,16 @@ const Home = ({ projects = workProjects, onSelectWork }) => {
 
       <div className="home-mobile-showcase mt-6 w-full flex flex-col items-center pb-2 md:hidden">
         <div
-          className="home-mobile-arc flex w-full max-w-[24rem] items-center justify-center gap-4 px-0"
+          className="home-mobile-arc flex w-full max-w-[24rem] items-center justify-center gap-3 px-0"
           style={{ perspective: '900px', transformStyle: 'preserve-3d' }}
         >
-          {homeCards.slice(0, 2).map((card, idx) => (
+          {homeCards.slice(0, 3).map((card, idx) => (
             <button
               key={card.id}
               type="button"
               onClick={() => onSelectWork?.(getProjectForCard(card))}
               aria-label={`View details for ${card.title}`}
-              className="home-mobile-card w-[34vw] max-w-[8.5rem] min-w-0 flex-shrink-0 bg-transparent p-0 text-left will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff]"
+              className="home-mobile-card w-[27vw] max-w-[6.5rem] min-w-0 flex-shrink-0 bg-transparent p-0 text-left will-change-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff]"
               style={{ transform: mobileArcTransforms[idx] }}
             >
               <img

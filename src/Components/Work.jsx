@@ -1,32 +1,30 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
-const FrameOrnament = ({ className }) => (
-  <svg
-    viewBox="0 0 48 48"
-    aria-hidden="true"
-    className={className}
-    fill="none"
-  >
-    <path
-      d="M24 2c-2.5 9.5-7.5 15-19 18.5C16.5 24 21.5 29 24 46c2.5-17 7.5-22 19-25.5C31.5 17 26.5 11.5 24 2Z"
-      fill="#D7B66D"
-      stroke="#725324"
-      strokeWidth="1.5"
-    />
-    <path
-      d="M24 8v32M8 24h32M13 13l22 22M35 13 13 35"
-      stroke="#755927"
-      strokeWidth="1.5"
-    />
-    <circle cx="24" cy="24" r="4" fill="#F0D99A" stroke="#755927" />
-  </svg>
-);
+import ArtworkFrame from "./ArtworkFrame";
+import { getArtworkProfile } from "./workArtwork";
 
 const Work = ({ project, onClose }) => {
   const modalRef = useRef(null);
   const closeButtonRef = useRef(null);
+  const [dimensions, setDimensions] = useState(
+    project.imageWidth && project.imageHeight
+      ? { width: project.imageWidth, height: project.imageHeight }
+      : undefined,
+  );
+  const profile = getArtworkProfile(dimensions);
+  const frameClasses = [
+    `work-detail-frame--${profile.orientation}`,
+    profile.compact && "work-detail-frame--compact",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const artworkFrameClasses = [
+    `museum-frame--${profile.orientation}`,
+    profile.compact && "museum-frame--compact",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   useGSAP(
     () => {
@@ -104,7 +102,7 @@ const Work = ({ project, onClose }) => {
         className="work-modal-backdrop absolute inset-0 bg-black/65 backdrop-blur-sm"
         aria-hidden="true"
       />
-      <div className="work-modal-panel relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-7xl overflow-y-auto border border-zinc-900/10 bg-[#eae8e3] text-zinc-950 shadow-2xl">
+      <div className="work-modal-panel relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-7xl overflow-y-auto overflow-x-hidden border border-zinc-900/10 bg-[#eae8e3] text-zinc-950 shadow-2xl [will-change:transform,opacity]">
         <header className="flex items-center justify-between gap-6 border-b border-zinc-400/50 px-5 py-4 sm:px-8">
           <p className="min-w-0 truncate text-[10px] font-mono uppercase tracking-[0.18em] text-zinc-500 sm:text-xs">
             Archive <span className="px-2 text-zinc-400">/</span> Selected
@@ -124,29 +122,32 @@ const Work = ({ project, onClose }) => {
         <div className="grid md:grid-cols-[1.08fr_0.92fr]">
           <div className="flex items-center justify-center bg-[#dedcd7] p-5 sm:p-8 md:p-10">
             <div
-              className="relative aspect-[4/5] max-w-[560px]"
-              style={{ width: "min(100%, 52vh)", maxHeight: "65vh" }}
+              className={`work-detail-frame ${frameClasses}`}
+              style={{
+                "--artwork-ratio": profile.aspectRatio,
+                aspectRatio: profile.aspectRatio,
+              }}
             >
-              <div className="absolute inset-[3%] bg-gradient-to-br from-[#f4e3ac] via-[#987034] to-[#d6b66e] p-[2.5%] shadow-[0_24px_70px_rgba(24,24,27,0.28)]">
-                <div className="relative h-full w-full border border-[#fff0c2] p-[2.5%] shadow-[inset_0_0_0_2px_rgba(91,64,27,0.55)]">
-                  <div className="h-full w-full bg-[#d9c99f] p-[3%]">
-                    <div className="h-full w-full border border-zinc-950/20 bg-[#f7f6f2] p-[2%]">
-                      <div className="h-full w-full border border-zinc-950/15 bg-zinc-950 p-[2%]">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="h-full w-full object-contain"
-                          decoding="async"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <FrameOrnament className="absolute left-[1%] top-[1%] h-[12%] w-[12%]" />
-                <FrameOrnament className="absolute right-[1%] top-[1%] h-[12%] w-[12%] rotate-90" />
-                <FrameOrnament className="absolute bottom-[1%] left-[1%] h-[12%] w-[12%] -rotate-90" />
-                <FrameOrnament className="absolute bottom-[1%] right-[1%] h-[12%] w-[12%] rotate-180" />
-              </div>
+              <ArtworkFrame
+                image={project.image}
+                fallbackImage={project.imageFallback}
+                alt={project.title}
+                onLoad={(imageDimensions) => {
+                  setDimensions((current) => {
+                    if (
+                      current?.width === imageDimensions.width &&
+                      current?.height === imageDimensions.height
+                    ) {
+                      return current;
+                    }
+                    return imageDimensions;
+                  });
+                }}
+                loading="eager"
+                width={1440}
+                quality={86}
+                className={artworkFrameClasses}
+              />
             </div>
           </div>
 
@@ -183,6 +184,23 @@ const Work = ({ project, onClose }) => {
                   Selected works
                 </dd>
               </div>
+              {project.link && (
+                <div className="col-span-2 min-w-0">
+                  <dt className="text-[10px] font-mono uppercase tracking-[0.16em] text-zinc-500">
+                    Source
+                  </dt>
+                  <dd className="mt-2 min-w-0">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block break-all text-xs text-zinc-800 underline decoration-zinc-400 underline-offset-2 hover:text-[#0038ff]"
+                    >
+                      {project.link}
+                    </a>
+                  </dd>
+                </div>
+              )}
             </dl>
           </div>
         </div>

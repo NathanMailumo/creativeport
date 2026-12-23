@@ -1,8 +1,10 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { workProjects } from "../contents";
+import ArtworkFrame from "./ArtworkFrame";
+import { getArtworkProfile, getOptimizedImageUrl } from "./workArtwork";
 import "./WorkOrbit.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,6 +16,7 @@ const NEAR_EXTENSION = 1200;
 const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const sectionRef = useRef(null);
   const worldRef = useRef(null);
+  const [dimensionsByProject, setDimensionsByProject] = useState({});
   const projectCount = Math.max(projects.length, 1);
   const lastArtworkDepth =
     FIRST_ARTWORK_DEPTH + (projectCount - 1) * ARTWORK_SPACING;
@@ -23,6 +26,33 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const corridorCenter = NEAR_EXTENSION / 2 - corridorDepth / 2;
   const spotlightCount = Math.ceil(corridorDepth / 1100);
 
+  const getProjectKey = (project, index) =>
+    `${project.id ?? project.link ?? `${project.title}-${index}`}:${project.image}`;
+
+  const recordDimensions = (key, dimensions) => {
+    setDimensionsByProject((current) => {
+      const existing = current[key];
+      if (
+        existing?.width === dimensions.width &&
+        existing?.height === dimensions.height
+      ) {
+        return current;
+      }
+      return { ...current, [key]: dimensions };
+    });
+  };
+
+  const selectWork = (project, index) => {
+    const dimensions = dimensionsByProject[getProjectKey(project, index)];
+    onSelectWork?.({
+      ...project,
+      ...(dimensions && {
+        imageWidth: dimensions.width,
+        imageHeight: dimensions.height,
+      }),
+    });
+  };
+
   const renderArtwork = (project, index, side) => {
     const depth = FIRST_ARTWORK_DEPTH + index * ARTWORK_SPACING;
     const verticalOffset = ((index % 3) - 1) * 18;
@@ -30,42 +60,91 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
       side === "left"
         ? depth + NEAR_EXTENSION
         : corridorDepth - depth;
+    const projectKey = getProjectKey(project, index);
+    const dimensions =
+      dimensionsByProject[projectKey] ??
+      (project.imageWidth && project.imageHeight
+        ? { width: project.imageWidth, height: project.imageHeight }
+        : undefined);
+    const profile = getArtworkProfile(dimensions);
+    const frameClass = `museum-frame--${profile.orientation}${
+      profile.compact ? " museum-frame--compact" : ""
+    }`;
 
     return (
       <button
-        key={project.id ?? project.link ?? `${project.title}-${index}`}
+        key={projectKey}
         type="button"
-        className={`museum-artwork museum-artwork--${side}`}
+        className={`museum-artwork museum-artwork--${side} museum-artwork--${profile.orientation}${
+          profile.compact ? " museum-artwork--compact" : ""
+        }`}
         style={{
           left: `${wallPosition}px`,
           top: `calc(50% + ${-24 + verticalOffset}px)`,
           zIndex: projectCount - index,
         }}
-        onClick={() => onSelectWork?.(project)}
+        onClick={() => selectWork(project, index)}
         aria-label={`View details for ${project.title}`}
       >
-        <span className="museum-frame">
-          <span className="museum-frame__mat">
-            <img
-              className="museum-frame__image"
-              src={project.image}
-              alt=""
-              loading={index < 4 ? "eager" : "lazy"}
-              decoding="async"
-            />
-          </span>
-          <img
-            className="museum-frame__ornament"
-            src="/ornate-gold-frame.svg"
-            alt=""
-            aria-hidden="true"
-          />
-        </span>
+        <ArtworkFrame
+          image={project.image}
+          fallbackImage={project.imageFallback}
+          onLoad={(imageDimensions) =>
+            recordDimensions(projectKey, imageDimensions)
+          }
+          loading={index < 2 ? "eager" : "lazy"}
+          width={640}
+          quality={80}
+          className={frameClass}
+          style={{ aspectRatio: profile.aspectRatio }}
+        />
         <span className="museum-plaque">
           <span className="museum-plaque__title">{project.title}</span>
           <span className="museum-plaque__category">
             {project.category || "Selected work"}
           </span>
+        </span>
+      </button>
+    );
+  };
+
+  const renderReducedArtwork = (project, index) => {
+    const projectKey = getProjectKey(project, index);
+    const dimensions =
+      dimensionsByProject[projectKey] ??
+      (project.imageWidth && project.imageHeight
+        ? { width: project.imageWidth, height: project.imageHeight }
+        : undefined);
+    const profile = getArtworkProfile(dimensions);
+
+    return (
+      <button
+        key={projectKey}
+        type="button"
+        className={`museum-reduced__artwork museum-reduced__artwork--${profile.orientation}${
+          profile.compact ? " museum-reduced__artwork--compact" : ""
+        }`}
+        onClick={() => selectWork(project, index)}
+        aria-label={`View details for ${project.title}`}
+      >
+        <span
+          className="museum-reduced__frame"
+          style={{ aspectRatio: profile.aspectRatio }}
+        >
+          <ArtworkFrame
+            image={project.image}
+            fallbackImage={project.imageFallback}
+            onLoad={(imageDimensions) =>
+              recordDimensions(projectKey, imageDimensions)
+            }
+            loading="lazy"
+            width={640}
+            quality={80}
+          />
+        </span>
+        <span className="museum-plaque__title">{project.title}</span>
+        <span className="museum-plaque__category">
+          {project.category || "Selected work"}
         </span>
       </button>
     );
@@ -81,6 +160,26 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
 
       if (!section || !world || reducedMotion) return;
 
+      const preloadedImages = new Map();
+      const preloadUpcoming = (cameraDepth) => {
+        const firstIndex = Math.floor(cameraDepth / ARTWORK_SPACING);
+        for (
+          let index = Math.max(0, firstIndex);
+          index < Math.min(projects.length, firstIndex + 3);
+          index += 1
+        ) {
+          const project = projects[index];
+          const key = getProjectKey(project, index);
+          if (preloadedImages.has(key)) continue;
+
+          const image = new Image();
+          image.decoding = "async";
+          image.src = getOptimizedImageUrl(project.image, 640, 80);
+          preloadedImages.set(key, image);
+        }
+      };
+
+      preloadUpcoming(0);
       gsap.set(world, { z: 0 });
       gsap.to(world, {
         z: travelDistance,
@@ -93,12 +192,14 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onUpdate: (self) =>
+            preloadUpcoming(self.progress * travelDistance),
         },
       });
     },
     {
       scope: sectionRef,
-      dependencies: [travelDistance],
+      dependencies: [travelDistance, projects],
       revertOnUpdate: true,
     },
   );
@@ -216,36 +317,7 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
         </header>
         <p className="museum-reduced__instruction">CLICK TO OPEN</p>
         <div className="museum-reduced__grid">
-          {projects.map((project, index) => (
-            <button
-              key={project.id ?? project.link ?? `${project.title}-${index}`}
-              type="button"
-              className="museum-reduced__artwork"
-              onClick={() => onSelectWork?.(project)}
-              aria-label={`View details for ${project.title}`}
-            >
-              <span className="museum-reduced__frame">
-                <span className="museum-frame__mat">
-                  <img
-                    className="museum-frame__image"
-                    src={project.image}
-                    alt=""
-                    loading="lazy"
-                  />
-                </span>
-                <img
-                  className="museum-frame__ornament"
-                  src="/ornate-gold-frame.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="museum-plaque__title">{project.title}</span>
-              <span className="museum-plaque__category">
-                {project.category || "Selected work"}
-              </span>
-            </button>
-          ))}
+          {projects.map(renderReducedArtwork)}
         </div>
       </div>
     </section>
