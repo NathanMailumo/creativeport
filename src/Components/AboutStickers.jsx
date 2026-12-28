@@ -1,4 +1,4 @@
-import React from 'react';
+// import React from 'react';
 
 const stickerDropShadow =
   'drop-shadow(0 10px 16px rgba(9, 9, 11, 0.14)) drop-shadow(0 2px 4px rgba(9, 9, 11, 0.08))';
