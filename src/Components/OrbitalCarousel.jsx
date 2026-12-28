@@ -10,7 +10,6 @@ const DRAG_THRESHOLD_PX = 8;
 
 const OrbitalCarousel = ({
   items = [],
-  onSelectActive,
   autoplay = true,
   autoplayInterval = 2000,
   className = '',
@@ -198,17 +197,6 @@ const OrbitalCarousel = ({
     }
   };
 
-  const handleCardClick = (item, idx) => {
-    if (dragRef.current.moved) {
-      dragRef.current.moved = false;
-      return;
-    }
-    if (idx === activeIndex) {
-      onSelectActive?.(item);
-    } else {
-      rotateTo(idx);
-    }
-  };
 
   const handleKeyDown = (e) => {
     if (e.key === 'ArrowRight') {
@@ -222,7 +210,6 @@ const OrbitalCarousel = ({
 
   if (count === 0) return null;
 
-  const activeItem = items[wrapIndex(activeIndex, count)];
 
   return (
     <div
@@ -262,7 +249,6 @@ const OrbitalCarousel = ({
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              onClick={() => handleCardClick(item, idx)}
               aria-label={
                 isActive
                   ? `Open ${item.title}`
@@ -286,37 +272,6 @@ const OrbitalCarousel = ({
             </button>
           );
         })}
-      </div>
-
-      {/* Minimal Stepped Controls + Active Caption */}
-      <div className="relative z-20 mt-8 sm:mt-12 flex items-center justify-center gap-5 sm:gap-7">
-        <button
-          type="button"
-          onClick={() => step(-1)}
-          aria-label="Previous design"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-950/25 font-mono text-sm text-zinc-950 transition-colors hover:border-[#0038ff] hover:bg-[#0038ff] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0038ff] cursor-pointer"
-        >
-          ←
-        </button>
-
-        <div className="min-w-[150px] text-center sm:min-w-[190px]">
-          {/* <p className="font-serif text-lg leading-tight text-zinc-950 sm:text-xl">
-            {activeItem?.title}
-          </p>
-          <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            {String(activeIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
-            {activeItem?.category ? ` · ${activeItem.category}` : ''}
-          </p> */}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => step(1)}
-          aria-label="Next design"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-950/25 font-mono text-sm text-zinc-950 transition-colors hover:border-[#0038ff] hover:bg-[#0038ff] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0038ff] cursor-pointer"
-        >
-          →
-        </button>
       </div>
     </div>
   );

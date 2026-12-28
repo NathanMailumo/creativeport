@@ -1,11 +1,10 @@
-import React from 'react';
 import { navLinks } from '../contents';
 
 const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 w-full z-40 px-6 sm:px-12 md:px-16 py-4 flex items-center justify-between bg-[#eae8e3]/95 backdrop-blur-sm text-zinc-950 border-b border-zinc-300/70">
       {/* Brand */}
-      <a href="#home" className="font-mono text-xs uppercase tracking-widest font-bold text-zinc-950">
+      <a href='#home' className="font-mono text-xs uppercase tracking-widest font-bold text-zinc-950">
         ARCHIVE
       </a>
 

@@ -1,4 +1,3 @@
-// Curated 3D curved gallery cards for the Home section (Perspective-based composition without overlap)
 export const homeCards = [
   {
     id: 1,
