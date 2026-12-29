@@ -31,16 +31,18 @@ const OrbitalCarousel = ({
     startX: 0,
     startPhase: 0,
   });
+  const compactRef = useRef(false)
 
   const applyPositions = useCallback(() => {
     const { rx, ry } = radiusRef.current;
     const phase = phaseRef.current.value;
+    const compact = compactRef.current
 
     for (let i = 0; i < count; i++) {
       const el = cardRefs.current[i];
       if (!el) continue;
 
-      const t = getOrbitTransform(i, phase, count, rx, ry);
+      const t = getOrbitTransform(i, phase, count, rx, ry, compact);
       gsap.set(el, {
         x: t.x,
         y: t.y,
@@ -112,6 +114,7 @@ const OrbitalCarousel = ({
       const w = stage.clientWidth || 340;
       const h = stage.clientHeight || 340;
       const isCompact = w < 640;
+      compactRef.current = isCompact;
       radiusRef.current = {
         rx: Math.min(w * (isCompact ? 0.37 : 0.4), 440),
         ry: Math.min(h * (isCompact ? 0.2 : 0.22), 118),

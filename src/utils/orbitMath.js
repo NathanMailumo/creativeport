@@ -23,7 +23,7 @@ export function getShortestDelta(fromPhase, targetIndex, count) {
 /**
  * Computes GPU-composited 3D circular-base transform values for an item.
  */
-export function getOrbitTransform(index, phase, count, rx, ry) {
+export function getOrbitTransform(index, phase, count, rx, ry, compact = false) {
   const delta = wrapOffset(index - phase, count);
   const angle = (delta / Math.max(count, 1)) * Math.PI * 2;
 
@@ -31,17 +31,23 @@ export function getOrbitTransform(index, phase, count, rx, ry) {
   const cosA = Math.cos(angle);
   const depth = (cosA + 1) / 2; // 1 at exact forefront, 0 at farthest back
 
+  // Smaller base/peak scale and shallower z-push on mobile so posters don't tower
+  const baseScale = compact ? 0.48 : 0.62;
+  const scaleSpan = compact ? 0.34 : 0.44;
+  const zDepth = compact ? 64 : 110;
+  
+  
   // Pure 3D perspective depth: incremental growth toward the forefront
-  const scale = 0.62 + Math.pow(depth, 1.1) * 0.44;
+const scale = baseScale + Math.pow(depth, 1.1) * scaleSpan;
   // Tangent rotation along the circular base (right edge recedes on right side)
-  const rotateY = sinA * 28;
+const rotateY = sinA * (compact ? 22 : 28);
   // Strict front-to-back layering
-  const zIndex = Math.round(10 + depth * 90);
+const zIndex = Math.round(10 + depth * 90);
 
   return {
     x: sinA * rx,
     y: cosA * ry,
-    z: cosA * 110,
+    z: cosA * zDepth,
     scale,
     opacity: 1,
     zIndex,
