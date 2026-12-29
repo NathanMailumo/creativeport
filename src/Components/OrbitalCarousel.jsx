@@ -25,6 +25,7 @@ const OrbitalCarousel = ({
   const tweenRef = useRef(null);
   const phaseRef = useRef({ value: 0 });
   const radiusRef = useRef({ rx: 320, ry: 130 });
+  const dragFrameRef = useRef(null);
   const dragRef = useRef({
     active: false,
     moved: false,
@@ -135,6 +136,9 @@ const OrbitalCarousel = ({
 
     return () => {
       observer?.disconnect();
+      if (dragFrameRef.current !== null) {
+        window.cancelAnimationFrame(dragFrameRef.current);
+      }
       tweenRef.current?.kill();
       ctx.revert();
       ctxRef.current = null;
@@ -183,7 +187,12 @@ const OrbitalCarousel = ({
 
     const dragScale = Math.max(radiusRef.current.rx * 0.9, 140);
     phaseRef.current.value = drag.startPhase - dx / dragScale;
-    applyPositions();
+    if (dragFrameRef.current === null) {
+      dragFrameRef.current = window.requestAnimationFrame(() => {
+        dragFrameRef.current = null;
+        applyPositions();
+      });
+    }
   };
 
   const handlePointerUp = () => {
@@ -191,6 +200,10 @@ const OrbitalCarousel = ({
     if (!drag.active) return;
 
     drag.active = false;
+    if (dragFrameRef.current !== null) {
+      window.cancelAnimationFrame(dragFrameRef.current);
+      dragFrameRef.current = null;
+    }
     setIsPaused(false);
     if (drag.moved) {
       rotateTo(Math.round(phaseRef.current.value));
@@ -268,7 +281,11 @@ const OrbitalCarousel = ({
                 alt={item.title}
                 draggable={false}
                 className="pointer-events-none h-full w-full select-none object-cover object-center"
-                loading={idx === 0 ? 'eager' : 'lazy'}
+                loading={
+                  idx === 0 || idx === 1 || idx === count - 1
+                    ? 'eager'
+                    : 'lazy'
+                }
                 decoding="async"
                 fetchPriority={idx === 0 ? 'high' : 'auto'}
               />

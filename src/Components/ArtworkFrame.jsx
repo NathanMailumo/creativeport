@@ -14,6 +14,7 @@ const ArtworkFrame = ({
   orientation = "portrait",
   onLoad,
   loading = "lazy",
+  fetchPriority = "auto",
   width = 640,
   quality = 82,
   className = "",
@@ -31,6 +32,7 @@ const ArtworkFrame = ({
           src={useFallback ? fallbackImage : optimizedImage}
           alt={alt}
           loading={loading}
+          fetchPriority={fetchPriority}
           decoding="async"
           onLoad={(event) =>
             onLoad?.({
@@ -50,6 +52,8 @@ const ArtworkFrame = ({
         src={frameSources[orientation]}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
       />
     </span>
   );

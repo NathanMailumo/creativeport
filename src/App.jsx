@@ -11,28 +11,12 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { workProjects } from "./contents";
-import { fetchPinterestProjects } from "./services/pinterest";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [selectedWork, setSelectedWork] = useState(null);
-  const [projects, setProjects] = useState(workProjects);
   const lenisRef = useRef(null);
-
-  useEffect(() => {
-    let active = true;
-
-    fetchPinterestProjects().then((loadedProjects) => {
-      if (active) {
-        setProjects(loadedProjects);
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -70,8 +54,8 @@ function App() {
     <div className="relative min-h-screen bg-[#eae8e3] text-zinc-950 font-sans selection:bg-[#0038ff] selection:text-white">
       <Navbar />
       <main className="w-full">
-        <Home projects={projects} onSelectWork={setSelectedWork} />
-        <WorkOrbit projects={projects} onSelectWork={setSelectedWork} />
+        <Home projects={workProjects} onSelectWork={setSelectedWork} />
+        <WorkOrbit onSelectWork={setSelectedWork} />
         {/* <Experiments /> */}
         <About />
         <Contact />
