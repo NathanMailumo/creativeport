@@ -22,6 +22,9 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
   const pendingDimensionsRef = useRef({});
   const [dimensionsByProject, setDimensionsByProject] = useState({});
   const [pinterestProjects, setPinterestProjects] = useState(null);
+  const [sceneReady, setSceneReady] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -62,9 +65,10 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
+        setSceneReady(true);
         loadProjects();
       },
-      { rootMargin: "300px 0px" },
+      { rootMargin: "1000px 0px" },
     );
     observer.observe(section);
 
@@ -239,7 +243,7 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
       const section = sectionRef.current;
       const world = worldRef.current;
 
-      if (!section || !world || prefersReducedMotion) return;
+      if (!section || !world || !sceneReady || prefersReducedMotion) return;
 
       const preloadedImages = new Map();
       let lastPreloadWindow = -1;
@@ -295,7 +299,12 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
     },
     {
       scope: sectionRef,
-      dependencies: [travelDistance, galleryProjects, prefersReducedMotion],
+      dependencies: [
+        travelDistance,
+        galleryProjects,
+        prefersReducedMotion,
+        sceneReady,
+      ],
       revertOnUpdate: true,
     },
   );
@@ -304,79 +313,85 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
     <section id="work" ref={sectionRef} className="museum-section">
       {!prefersReducedMotion && (
         <div className="museum-stage">
-          <div className="museum-atmosphere" aria-hidden="true" />
+          {sceneReady && (
+            <>
+              <div className="museum-atmosphere" aria-hidden="true" />
 
-          <div ref={worldRef} className="museum-world" aria-hidden="false">
-            <div
-              className="museum-hall"
-              style={{
-                transform: `translate3d(0, 0, ${corridorCenter}px)`,
-              }}
-            >
-              <div
-                className="museum-wall museum-wall--left"
-                style={{
-                  width: corridorLength,
-                  left: -corridorLength / 2,
-                }}
-              >
-                {galleryProjects.map(
-                  (project, index) =>
-                    index % 2 === 0 && renderArtwork(project, index, "left"),
-                )}
-              </div>
-              <div
-                className="museum-wall museum-wall--right"
-                style={{
-                  width: corridorLength,
-                  left: -corridorLength / 2,
-                }}
-              >
-                {galleryProjects.map(
-                  (project, index) =>
-                    index % 2 === 1 && renderArtwork(project, index, "right"),
-                )}
-              </div>
-              <div
-                className="museum-floor"
-                style={{
-                  height: corridorLength,
-                  top: -corridorLength / 2,
-                }}
-              />
-              <div
-                className="museum-ceiling"
-                style={{
-                  height: corridorLength,
-                  top: -corridorLength / 2,
-                }}
-              />
-            </div>
-
-            <div
-              className="museum-open-depth"
-              style={{
-                "--depth": `-${corridorDepth}px`,
-              }}
-              aria-hidden="true"
-            />
-
-            {Array.from({ length: spotlightCount }, (_, index) => {
-              const depth = 500 + index * 1100;
-              return (
+              <div ref={worldRef} className="museum-world" aria-hidden="false">
                 <div
-                  key={`light-${index}`}
-                  className="museum-ceiling-light"
+                  className="museum-hall"
                   style={{
-                    transform: `translate3d(-50%, 0, -${depth}px)`,
+                    transform: `translate3d(0, 0, ${corridorCenter}px)`,
+                  }}
+                >
+                  <div
+                    className="museum-wall museum-wall--left"
+                    style={{
+                      width: corridorLength,
+                      left: -corridorLength / 2,
+                    }}
+                  >
+                    {galleryProjects.map(
+                      (project, index) =>
+                        index % 2 === 0 &&
+                        renderArtwork(project, index, "left"),
+                    )}
+                  </div>
+                  <div
+                    className="museum-wall museum-wall--right"
+                    style={{
+                      width: corridorLength,
+                      left: -corridorLength / 2,
+                    }}
+                  >
+                    {galleryProjects.map(
+                      (project, index) =>
+                        index % 2 === 1 &&
+                        renderArtwork(project, index, "right"),
+                    )}
+                  </div>
+                  <div
+                    className="museum-floor"
+                    style={{
+                      height: corridorLength,
+                      top: -corridorLength / 2,
+                    }}
+                  />
+                  <div
+                    className="museum-ceiling"
+                    style={{
+                      height: corridorLength,
+                      top: -corridorLength / 2,
+                    }}
+                  />
+                </div>
+
+                <div
+                  className="museum-open-depth"
+                  style={{
+                    "--depth": `-${corridorDepth}px`,
                   }}
                   aria-hidden="true"
-                >
-                  <span />
-                </div>
-              );
-            })}
-          </div>
+                />
+
+                {Array.from({ length: spotlightCount }, (_, index) => {
+                  const depth = 500 + index * 1100;
+                  return (
+                    <div
+                      key={`light-${index}`}
+                      className="museum-ceiling-light"
+                      style={{
+                        transform: `translate3d(-50%, 0, -${depth}px)`,
+                      }}
+                      aria-hidden="true"
+                    >
+                      <span />
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <header className="museum-heading">
             <p className="museum-kicker">01 / THE EXHIBITION</p>
