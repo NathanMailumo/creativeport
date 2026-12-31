@@ -19,8 +19,12 @@
   perspective: 1250px;
   perspective-origin: 50% 47%;
   background:
-    radial-gradient(ellipse at 50% 43%, rgba(255, 251, 239, 0.92), transparent 58%),
-    linear-gradient(180deg, #f3efe7 0%, #e6e0d7 57%, #343536 100%);
+    radial-gradient(
+      ellipse at 50% 43%,
+      rgba(255, 251, 239, 0.92),
+      transparent 58%
+    ),
+    linear-gradient(180deg, #f3efe7 0%, #e6e0d7 56%, #292b2c 100%);
 }
 
 .museum-atmosphere {
@@ -29,7 +33,12 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(239, 235, 227, 0.98) 0%, rgba(239, 235, 227, 0.78) 13%, transparent 34%),
+    linear-gradient(
+      180deg,
+      rgba(239, 235, 227, 0.98) 0%,
+      rgba(239, 235, 227, 0.78) 13%,
+      transparent 34%
+    ),
     linear-gradient(0deg, rgba(17, 18, 19, 0.42), transparent 24%);
 }
 
@@ -60,8 +69,20 @@
   transform-style: preserve-3d;
   backface-visibility: hidden;
   background:
-    linear-gradient(90deg, #f2eee6 0%, rgba(235, 230, 221, 0.98) 62%, rgba(243, 239, 231, 0.08) 100%),
-    linear-gradient(90deg, rgba(92, 79, 58, 0.07), transparent 18%, rgba(255, 255, 255, 0.36) 51%, transparent 82%, rgba(69, 58, 44, 0.11)),
+    linear-gradient(
+      90deg,
+      #f2eee6 0%,
+      rgba(235, 230, 221, 0.98) 62%,
+      rgba(243, 239, 231, 0.08) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(92, 79, 58, 0.07),
+      transparent 18%,
+      rgba(255, 255, 255, 0.36) 51%,
+      transparent 82%,
+      rgba(69, 58, 44, 0.11)
+    ),
     linear-gradient(180deg, #f2eee6 0%, #e6e0d7 76%, #dcd5ca 100%);
 }
 
@@ -72,7 +93,12 @@
   left: 0;
   height: 11px;
   content: "";
-  background: linear-gradient(90deg, #d4cec3 0%, rgba(189, 181, 169, 0.82) 68%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    #d4cec3 0%,
+    rgba(189, 181, 169, 0.82) 68%,
+    transparent 100%
+  );
   box-shadow: 0 5px 10px rgba(35, 31, 26, 0.12);
 }
 
@@ -93,13 +119,30 @@
 .museum-wall--right {
   transform: translateX(48vw) rotateY(-90deg);
   background:
-    linear-gradient(270deg, #f2eee6 0%, rgba(235, 230, 221, 0.98) 62%, rgba(243, 239, 231, 0.08) 100%),
-    linear-gradient(90deg, rgba(92, 79, 58, 0.07), transparent 18%, rgba(255, 255, 255, 0.36) 51%, transparent 82%, rgba(69, 58, 44, 0.11)),
+    linear-gradient(
+      270deg,
+      #f2eee6 0%,
+      rgba(235, 230, 221, 0.98) 62%,
+      rgba(243, 239, 231, 0.08) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(92, 79, 58, 0.07),
+      transparent 18%,
+      rgba(255, 255, 255, 0.36) 51%,
+      transparent 82%,
+      rgba(69, 58, 44, 0.11)
+    ),
     linear-gradient(180deg, #f2eee6 0%, #e6e0d7 76%, #dcd5ca 100%);
 }
 
 .museum-wall--right::before {
-  background: linear-gradient(270deg, #d4cec3 0%, rgba(189, 181, 169, 0.82) 68%, transparent 100%);
+  background: linear-gradient(
+    270deg,
+    #d4cec3 0%,
+    rgba(189, 181, 169, 0.82) 68%,
+    transparent 100%
+  );
 }
 
 .museum-wall--right::after {
@@ -113,21 +156,25 @@
 }
 
 .museum-floor {
-  left: -48vw;
-  width: 96vw;
+  left: -70vw;
+  width: 140vw;
   transform: translateY(300px) rotateX(90deg);
+  transform-origin: center top;
   background:
-    linear-gradient(180deg, rgba(248, 244, 235, 0.72), rgba(65, 66, 66, 0.08) 21%, transparent 55%),
-    linear-gradient(90deg, rgba(5, 6, 7, 0.52), transparent 19%, rgba(255, 255, 255, 0.1) 49%, transparent 81%, rgba(5, 6, 7, 0.48)),
-    repeating-linear-gradient(168deg, transparent 0 112px, rgba(221, 219, 214, 0.12) 114px, transparent 117px 220px),
-    linear-gradient(180deg, #48494a, #292b2c 63%, #3b3c3d);
+    linear-gradient(180deg, rgba(243, 239, 231, 0.85) 0%, rgba(74, 53, 37, 0.25) 40%, #2d2016 100%),
+    linear-gradient(90deg, rgba(20, 12, 6, 0.5), transparent 20%, transparent 80%, rgba(20, 12, 6, 0.5));
 }
 
 .museum-floor::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 35%, rgba(0, 0, 0, 0.18));
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1),
+    transparent 35%,
+    rgba(0, 0, 0, 0.18)
+  );
 }
 
 .museum-ceiling {
@@ -135,8 +182,17 @@
   width: 96vw;
   transform: translateY(-300px) rotateX(-90deg);
   background:
-    linear-gradient(180deg, rgba(246, 242, 233, 0.08), rgba(246, 242, 233, 0.98) 55%),
-    linear-gradient(90deg, rgba(112, 100, 82, 0.12), rgba(255, 255, 255, 0.5) 50%, rgba(112, 100, 82, 0.12)),
+    linear-gradient(
+      180deg,
+      rgba(246, 242, 233, 0.08),
+      rgba(246, 242, 233, 0.98) 55%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(112, 100, 82, 0.12),
+      rgba(255, 255, 255, 0.5) 50%,
+      rgba(112, 100, 82, 0.12)
+    ),
     linear-gradient(180deg, #f6f2e9, #e9e3d9);
 }
 
@@ -159,14 +215,17 @@
 
 .museum-ceiling-light {
   position: absolute;
-  top: -282px;
+  top: -268px;
   left: 0;
+  z-index: 2;
   width: 112px;
   height: 16px;
   border: 1px solid rgba(25, 25, 24, 0.2);
   border-radius: 2px;
   background: linear-gradient(180deg, #2e2e2c, #101111);
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.22);
+  backface-visibility: visible;
+  transform-style: preserve-3d;
 }
 
 .museum-ceiling-light span {
@@ -231,7 +290,9 @@
   padding: 0;
   background: transparent;
   transform: translateZ(8px);
-  transition: transform 180ms ease, filter 180ms ease;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
 }
 
 .museum-artwork > .museum-frame {
@@ -259,7 +320,14 @@
   overflow: hidden;
   padding: 2px;
   border: 1px solid #8b5b13;
-  background: linear-gradient(135deg, #fff2bc, #a66e16 28%, #f7dda0 48%, #77470d 72%, #edca70);
+  background: linear-gradient(
+    135deg,
+    #fff2bc,
+    #a66e16 28%,
+    #f7dda0 48%,
+    #77470d 72%,
+    #edca70
+  );
   box-shadow:
     inset 0 0 0 1px rgba(255, 245, 202, 0.8),
     inset 0 2px 7px rgba(0, 0, 0, 0.35),
@@ -443,10 +511,14 @@
   }
 
   .museum-floor {
+    left: -90vw;
+    width: 180vw;
     transform: translateY(255px) rotateX(90deg);
   }
 
   .museum-ceiling {
+    left: -90vw;
+    width: 180vw;
     transform: translateY(-255px) rotateX(-90deg);
   }
 
@@ -491,7 +563,7 @@
   }
 
   .museum-heading {
-    top: 94px;
+    top: 28px;
     left: 24px;
     max-width: 310px;
   }
@@ -524,7 +596,6 @@
     gap: 7px;
     font-size: 7px;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -542,7 +613,11 @@
     display: block;
     padding: 118px clamp(22px, 6vw, 88px) 72px;
     background:
-      radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.88), transparent 55%),
+      radial-gradient(
+        ellipse at 50% 0%,
+        rgba(255, 255, 255, 0.88),
+        transparent 55%
+      ),
       #eae6df;
   }
 

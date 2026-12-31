@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { getOptimizedImageUrl } from "./workArtwork";
+import { getOptimizedImage } from "./workArtwork";
 
 const frameSources = {
   portrait: "/ornate-gold-frame.svg",
@@ -9,27 +8,27 @@ const frameSources = {
 
 const ArtworkFrame = ({
   image,
-  fallbackImage,
   alt = "",
   orientation = "portrait",
+  width = 640,
+  quality = 80,
   onLoad,
   loading = "lazy",
   fetchPriority = "auto",
-  width = 640,
-  quality = 82,
   className = "",
   style,
 }) => {
-  const optimizedImage = getOptimizedImageUrl(image, width, quality);
-  const [fallbackFor, setFallbackFor] = useState(null);
-  const useFallback = fallbackFor === optimizedImage;
+
+  const optimizedImage = getOptimizedImage(image, width, quality);
+  // const useFallback = fallbackFor === optimizedImage;
+  const frameSrc = frameSources[orientation] ?? frameSources.landscape ?? frameSources.portrait;
 
   return (
     <span className={`museum-frame ${className}`.trim()} style={style}>
       <span className="museum-frame__mat">
         <img
           className="museum-frame__image"
-          src={useFallback ? fallbackImage : optimizedImage}
+          src={optimizedImage}
           alt={alt}
           loading={loading}
           fetchPriority={fetchPriority}
@@ -40,16 +39,11 @@ const ArtworkFrame = ({
               height: event.currentTarget.naturalHeight,
             })
           }
-          onError={() => {
-            if (fallbackImage && fallbackImage !== image && !useFallback) {
-              setFallbackFor(optimizedImage);
-            }
-          }}
         />
       </span>
       <img
         className="museum-frame__ornament"
-        src={frameSources[orientation]}
+        src={frameSrc}
         alt=""
         aria-hidden="true"
         loading="lazy"

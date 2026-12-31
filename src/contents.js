@@ -114,6 +114,21 @@ export const workProjects = [
       "Saturated colrs with an aim to invoke emotions of unity and cohesion within an entity(like the birds)",
   },
   {
+    id: 43,
+    title: "Heatmap 2",
+    category: "Poster",
+    image: "/posters/optimized/heatap1.webp",
+    description:
+      "An experimental glass texture and threshold effect",
+  },{
+    id: 44,
+    title: "Heatmap 3",
+    category: "Poster",
+    image: "/posters/optimized/heatmap2.webp",
+    description:
+      "An experimental glass texture and threshold effect",
+  },
+  {
     id: 16,
     title: "Love",
     category: "Poster",
@@ -146,46 +161,6 @@ export const workProjects = [
       "A design created by my love for the three colors trilogy",
   },
   {
-    id: 31,
-    title: "Warning Signal",
-    category: "Poster",
-    image: "/posters/optimized/warning.webp",
-    description:
-      "Inspired by a warning sign seen irl, this is my own adaptation of it",
-  },
-  {
-    id: 32,
-    title: "Cyano Discharge",
-    category: "Poster",
-    image: "/posters/optimized/cyano1.webp",
-    description:
-      "An experimental cyano design. Cyano types are really cool on photos ",
-  },
-  {
-    id: 33,
-    title: "Kaizen",
-    category: "Poster",
-    image: "/posters/optimized/kaizen.webp",
-    description:
-      "Inspired by retro game covers, Kaizen is a samurai game cover",
-  },
-  {
-    id: 34,
-    title: "Obscure",
-    category: "Poster",
-    image: "/posters/optimized/obscure.webp",
-    description:
-      "An experiment with glassy effects, masks and textures",
-  },
-  {
-    id: 35,
-    title: "Power In Bloom(PIB)",
-    category: "Poster",
-    image: "/posters/optimized/pib.webp",
-    description:
-      "Power in Bloom shows the sweet side to a boy who has been conditioned not to be soft or show weakness",
-  },
-  {
     id: 36,
     title: "Three Colours Blue",
     category: "Poster",
@@ -210,6 +185,61 @@ export const workProjects = [
       "The first in the Three colours trilogy with a beautiful red theme",
   },
   {
+    id: 31,
+    title: "Warning Signal",
+    category: "Poster",
+    image: "/posters/optimized/warning.webp",
+    description:
+      "Inspired by a warning sign seen irl, this is my own adaptation of it",
+  },
+  {
+    id: 32,
+    title: "Cyano Discharge",
+    category: "Poster",
+    image: "/posters/optimized/cyano1.webp",
+    description:
+      "An experimental cyano design. Cyano types are really cool on photos ",
+  },
+  {
+    id: 33,
+    title: "Kaizen",
+    category: "Poster",
+    image: "/posters/optimized/kaizen.webp",
+    description:
+      "Inspired by retro game covers, Kaizen is a samurai game cover",
+  },
+  {
+    id: 41,
+    title: "Retro 1",
+    category: "Poster",
+    image: "/posters/optimized/Artboard4.webp",
+    description:
+      "An experimental glass texture and threshold effect",
+  },{
+    id: 42,
+    title: "Retro 2",
+    category: "Poster",
+    image: "/posters/optimized/retro1.webp",
+    description:
+      "An experimental glass texture and threshold effect",
+  },
+  {
+    id: 34,
+    title: "Obscure",
+    category: "Poster",
+    image: "/posters/optimized/obscure.webp",
+    description:
+      "An experiment with glassy effects, masks and textures",
+  },
+  {
+    id: 35,
+    title: "Power In Bloom(PIB)",
+    category: "Poster",
+    image: "/posters/optimized/pib.webp",
+    description:
+      "Power in Bloom shows the sweet side to a boy who has been conditioned not to be soft or show weakness",
+  },
+  {
     id: 39,
     title: "Warrior",
     category: "Poster",
@@ -224,6 +254,54 @@ export const workProjects = [
     image: "/posters/optimized/wilter.webp",
     description:
       "An experimental glass texture and threshold effect",
+  },
+  {
+    id: 46,
+    title: "Militant",
+    category: "Poster",
+    image: "/posters/optimized/militant1.webp",
+    description:
+      "some of us have guns",
+  },
+  {
+    id: 47,
+    title: "Tibet",
+    category: "Tibet Collection",
+    image: "/posters/optimized/tibet1.webp",
+    description:
+      "some of us have guns",
+  },
+  {
+    id: 48,
+    title: "Tibet",
+    category: "Tibet Collection",
+    image: "/posters/optimized/tibet2.webp",
+    description:
+      "some of us have guns",
+  },
+  {
+    id: 49,
+    title: "Tibet",
+    category: "Tibet Collection",
+    image: "/posters/optimized/tibet3.webp",
+    description:
+      "some of us have guns",
+  },
+  {
+    id: 50,
+    title: "Tibet",
+    category: "Tibet Collection",
+    image: "/posters/optimized/tibet4.webp",
+    description:
+      "some of us have guns",
+  },
+  {
+    id: 51,
+    title: "Tibet",
+    category: "Tibet Collection",
+    image: "/posters/optimized/tibet5.webp",
+    description:
+      "some of us have guns",
   },
 ];
 
