@@ -309,7 +309,7 @@ export const workProjects = [
 export const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Work", href: "#work" },
-  { label: "Experiments", href: "#experiments" },
+  // { label: "Experiments", href: "#experiments" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
