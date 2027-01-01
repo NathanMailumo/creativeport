@@ -49,7 +49,9 @@
   left: 50%;
   width: 0;
   height: 0;
+  transform: translate3d(0, 0, 0);
   transform-style: preserve-3d;
+  backface-visibility: hidden;
   will-change: transform;
 }
 
@@ -427,6 +429,7 @@
   left: clamp(24px, 7vw, 104px);
   max-width: 530px;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .museum-kicker {

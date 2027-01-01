@@ -171,17 +171,20 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
       const heading = headingRef.current;
       if (!section || !world || prefersReducedMotion) return;
 
+      gsap.set(world, { z: 0, force3D: true });
+
       gsap.fromTo(
         world,
         { z: 0 },
         {
           z: travelDistance,
           ease: "none",
+          force3D: true,
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: `+=${travelDistance * SCROLL_DISTANCE_FACTOR}`,
-            scrub: true,
+            end: () => `+=${travelDistance * SCROLL_DISTANCE_FACTOR}`,
+            scrub: 0.45,
             pin: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -190,6 +193,7 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
       );
 
       if (heading) {
+        gsap.set(heading, { opacity: 1, y: 0, force3D: true });
         gsap.fromTo(
           heading,
           { opacity: 1, y: 0 },
@@ -197,11 +201,13 @@ const WorkOrbit = ({ projects = workProjects, onSelectWork }) => {
             opacity: 0,
             y: -18,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: section,
               start: "top top",
               end: "+=420",
-              scrub: true,
+              scrub: 0.35,
+              invalidateOnRefresh: true,
             },
           },
         );

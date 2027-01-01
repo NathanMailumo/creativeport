@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { contactWireframeEllipses, socialLinks } from '../contents';
+import { contactEmail, contactWireframeEllipses, socialLinks } from '../contents';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,6 +8,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
   const sectionRef = useRef(null);
+
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    contactEmail.address
+  )}&su=${encodeURIComponent(contactEmail.subject)}`;
 
   useGSAP(
     () => {
@@ -46,6 +50,18 @@ const Contact = () => {
           '+=0.05'
         )
         .fromTo(
+          '.contact-action',
+          { autoAlpha: 0, y: 14 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.35,
+            stagger: 0.08,
+            ease: 'power2.out',
+          },
+          '<0.14'
+        )
+        .fromTo(
           '.contact-footer-item, .contact-social-link',
           { autoAlpha: 0, y: 10 },
           {
@@ -78,13 +94,53 @@ const Contact = () => {
 
       {/* Main Headline in Instrument Serif */}
       <div className="my-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12">
-        <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.88] max-w-2xl">
-          <span className="contact-title-line block">LET'S MAKE</span>
-          <span className="contact-title-line block">SOMETHING</span>
-          <span className="contact-title-line block italic font-normal">
-            UNEXPECTED.
-          </span>
-        </h2>
+        <div className="max-w-2xl">
+          <h2 className="text-5xl sm:text-7xl md:text-8xl lg:text-[104px] font-serif uppercase tracking-tight text-zinc-950 leading-[0.88]">
+            <span className="contact-title-line block">LET'S MAKE</span>
+            <span className="contact-title-line block">SOMETHING</span>
+            <span className="contact-title-line block italic font-normal">
+              UNEXPECTED.
+            </span>
+          </h2>
+
+          <div className="mt-8 sm:mt-10">
+            <a
+              href={gmailComposeHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Send an email to ${contactEmail.address} via Gmail`}
+              className="contact-action group inline-flex items-center gap-3 rounded-full bg-zinc-950 px-6 py-3 font-mono text-xs uppercase tracking-widest text-[#eae8e3] transition-colors hover:bg-[#0038ff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0038ff]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4 shrink-0"
+              >
+                <rect x="2.5" y="4.5" width="19" height="15" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span>{contactEmail.label}</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                <path d="M7 17 17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
+          </div>
+        </div>
 
         {/* Generative Wireframe Loops Graphic mapped from contents.js */}
         <div className="w-64 sm:w-80 md:w-96 h-64 sm:h-80 flex items-center justify-center select-none pointer-events-none opacity-80">

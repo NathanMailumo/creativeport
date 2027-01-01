@@ -337,8 +337,18 @@ export const contactWireframeEllipses = [
   { rx: 35, ry: 20, rot: 10 },
 ];
 
+// Contact email config
+export const contactEmail = {
+  address: "nathandrock008@gmail.com",
+  subject: "Portfolio Inquiry/Work Offer",
+  label: "Send an email",
+};
+
 // Social links for footer
 export const socialLinks = [
   { label: "INSTAGRAM", href: "https://instagram.com" },
   { label: "PINTEREST", href: "https://www.pinterest.com/ramal0nnn/" },
 ];
+
+
+
